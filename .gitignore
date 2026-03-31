@@ -1,0 +1,4 @@
+# Large video files (exceed GitHub 100MB limit)
+public/video/herovideo1.mp4
+*.bak
+.DS_Store

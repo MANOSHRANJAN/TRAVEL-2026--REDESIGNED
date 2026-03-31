@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlatinumJET — Luxury Travel</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --gold: #D4AF37;
+      --gold2: #C9A84C;
+      --ink: #0D0D0D;
+      --white: #FFFFFF;
+      --off: #F7F5F0;
+      --muted: #6B6560;
+      --border: #E8E4DC;
+      --blue: #1A4FBF;
+      --red: #E03535;
+      --green: #1A9E5F;
+      --sans: 'DM Sans', sans-serif;
+      --display: 'Syne', sans-serif;
+      --serif: 'Instrument Serif', serif;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--sans)
+    }
+
+    /* ═══════════ SCROLLBAR ═══════════ */
+    ::-webkit-scrollbar {
+      width: 3px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f0ede8
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold2);
+      border-radius: 2px
+    }
+
+    /* ═══════════ HEADER ═══════════ */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--gold)
+    }
+
+    .logo em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.5rem
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .hnav-item {
+      position: relative;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+      border: none;
+      background: none;
+    }
+
+    .hnav-item:hover,
+    .hnav-item.active {
+      color: var(--ink);
+      background: #f5f3ee
+    }
+
+    .hnav-dot {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .hnav-item.active .hnav-dot {
+      opacity: 1
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .btn-login {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      background: var(--white);
+      transition: all 0.2s;
+    }
+
+    .btn-login:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink)
+    }
+
+    .btn-signup {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border-radius: 8px;
+      border: none;
+      color: #000;
+      background: var(--gold);
+      transition: all 0.2s;
+    }
+
+    .btn-signup:hover {
+      background: #c9a020
+    }
+
+    /* ═══════════ HERO ═══════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px 0;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.7) 100%);
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 40px
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      padding: 6px 16px 6px 6px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+
+    .hero-pill-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .hero-pill-dot svg {
+      width: 12px;
+      height: 12px;
+      color: #000
+    }
+
+    .hero-pill span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9)
+    }
+
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      animation: fadeUp 1s 0.4s both;
+    }
+
+    .hero-h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold)
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      margin: 20px auto 0;
+      max-width: 440px;
+      line-height: 1.65;
+      animation: fadeUp 0.8s 0.7s both;
+    }
+
+    /* ═══════════ SEARCH WIDGET ═══════════ */
+    .search-widget {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1020px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      overflow: visible;
+      animation: fadeUp 0.8s 0.9s both;
+      margin-bottom: -40px;
+    }
+
+    .sw-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 4px;
+    }
+
+    .sw-tabs::-webkit-scrollbar {
+      display: none
+    }
+
+    .sw-tab {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 20px 12px;
+      border: none;
+      background: none;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .sw-tab svg {
+      opacity: 0.4;
+      transition: opacity 0.2s
+    }
+
+    .sw-tab:hover {
+      color: var(--ink)
+    }
+
+    .sw-tab:hover svg {
+      opacity: 0.7
+    }
+
+    .sw-tab.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue)
+    }
+
+    .sw-tab.active svg {
+      opacity: 1;
+      color: var(--blue)
+    }
+
+    .sw-tab-vip {
+      position: relative
+    }
+
+    .sw-tab-vip::after {
+      content: 'VIP';
+      position: absolute;
+      top: 8px;
+      right: 4px;
+      font-size: 0.45rem;
+      font-weight: 800;
+      background: var(--gold);
+      color: #000;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .sw-body {
+      padding: 20px 20px 20px
+    }
+
+    .sw-trip-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px
+    }
+
+    .sw-ttab {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      background: none;
+      transition: all 0.2s;
+    }
+
+    .sw-ttab:hover {
+      background: #f0ede8;
+      color: var(--ink)
+    }
+
+    .sw-ttab.active {
+      background: #EBF0FF;
+      color: var(--blue)
+    }
+
+    .sw-fields {
+      display: flex;
+      align-items: stretch;
+      background: var(--off);
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      overflow: visible;
+    }
+
+    .sw-field {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-right: 1.5px solid var(--border);
+      position: relative;
+      transition: background 0.15s;
+      border-radius: 0;
+    }
+
+    .sw-field:first-child {
+      border-radius: 10px 0 0 10px
+    }
+
+    .sw-field:last-child {
+      border-right: none;
+      border-radius: 0 10px 10px 0
+    }
+
+    .sw-field:hover {
+      background: #F0EDE6
+    }
+
+    .sw-field-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 2px
+    }
+
+    .sw-field-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2
+    }
+
+    .sw-field-val.ph {
+      color: #aaa;
+      font-weight: 500
+    }
+
+    .sw-field-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .sw-swap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0 -18px;
+      z-index: 5;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s;
+    }
+
+    .sw-swap:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      transform: rotate(180deg)
+    }
+
+    .sw-search-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      align-items: center
+    }
+
+    .sw-search-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 28px;
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: all 0.2s;
+    }
+
+    .sw-search-btn:hover {
+      background: #1340a8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(26, 79, 191, 0.35)
+    }
+
+    .sw-search-btn:active {
+      transform: translateY(0)
+    }
+
+    .sw-search-btn.gold {
+      background: var(--gold);
+      color: #000
+    }
+
+    .sw-search-btn.gold:hover {
+      background: #c9a020;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4)
+    }
+
+    /* Popup */
+    .sw-popup {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 600;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+      padding: 16px;
+      min-width: 260px;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sw-popup.open {
+      display: block
+    }
+
+    .sw-popup.right {
+      left: auto;
+      right: 0
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .pop-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 10px
+    }
+
+    .pop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .pop-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+
+    .pop-item:hover {
+      background: var(--off)
+    }
+
+    .pop-item span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 1px
+    }
+
+    /* Counters */
+    .cnt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .cnt-row:last-of-type {
+      border-bottom: none
+    }
+
+    .cnt-label {
+      font-weight: 600;
+      font-size: 0.85rem
+    }
+
+    .cnt-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 1px
+    }
+
+    .cnt-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .cnt-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .cnt-btn:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue)
+    }
+
+    .cnt-val {
+      font-weight: 700;
+      min-width: 16px;
+      text-align: center;
+      font-size: 0.9rem
+    }
+
+    .done-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .done-btn:hover {
+      background: #1340a8
+    }
+
+    /* Cal */
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .cal-title {
+      font-weight: 700;
+      font-size: 0.9rem
+    }
+
+    .cal-nav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.15s
+    }
+
+    .cal-nav-btn:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue)
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px
+    }
+
+    .cal-wday {
+      text-align: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 3px 0 6px
+    }
+
+    .cal-day {
+      text-align: center;
+      padding: 7px 3px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s
+    }
+
+    .cal-day:hover:not(.dis):not(.emp) {
+      background: #EBF0FF;
+      color: var(--blue)
+    }
+
+    .cal-day.today {
+      background: var(--off);
+      font-weight: 700
+    }
+
+    .cal-day.sel {
+      background: var(--blue) !important;
+      color: #fff !important;
+      font-weight: 700
+    }
+
+    .cal-day.dis {
+      color: #ccc;
+      pointer-events: none
+    }
+
+    .cal-day.emp {
+      pointer-events: none
+    }
+
+    .cls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .cls-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center
+    }
+
+    .cls-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue)
+    }
+
+    .cls-btn.sel {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue)
+    }
+
+    /* ═══════════ TRUST BAR ═══════════ */
+    .trust-bar {
+      background: var(--off);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    .trust-item svg {
+      color: var(--gold);
+      flex-shrink: 0
+    }
+
+    .trust-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border)
+    }
+
+    /* ═══════════ SECTION SHELL ═══════════ */
+    .section {
+      padding: 64px 40px;
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em
+    }
+
+    .section-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap
+    }
+
+    .section-link:hover {
+      text-decoration: underline
+    }
+
+    /* ═══════════ OFFERS STRIP ═══════════ */
+    .offers-strip {
+      background: linear-gradient(135deg, #0D1B4B 0%, #1A2E6B 50%, #162554 100%);
+      padding: 0
+    }
+
+    .offers-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 40px
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .offer-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), transparent);
+    }
+
+    .offer-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.4)
+    }
+
+    .offer-card:hover::before {
+      opacity: 1
+    }
+
+    .offer-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #000;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .offer-title {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px
+    }
+
+    .offer-desc {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.45
+    }
+
+    .offer-price {
+      margin-top: 14px;
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold)
+    }
+
+    .offer-price span {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.5)
+    }
+
+    .offer-old {
+      font-size: 0.78rem;
+      text-decoration: line-through;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 2px
+    }
+
+    /* ═══════════ DESTINATION CARDS ═══════════ */
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px
+    }
+
+    .dest-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+      background: #e8e4dc;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dest-card:hover {
+      transform: scale(1.03)
+    }
+
+    .dest-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s
+    }
+
+    .dest-card:hover img {
+      transform: scale(1.08)
+    }
+
+    .dest-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 55%)
+    }
+
+    .dest-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px
+    }
+
+    .dest-city {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .dest-from {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: 2px
+    }
+
+    .dest-from strong {
+      color: var(--gold)
+    }
+
+    /* ═══════════ PACKAGES (accordion cards) ═══════════ */
+    .pkg-grid {
+      display: flex;
+      gap: 12px;
+      height: 420px
+    }
+
+    .pkg-card {
+      position: relative;
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      min-width: 0;
+      background: #111;
+    }
+
+    .pkg-card.active {
+      flex: 4.5
+    }
+
+    .pkg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.4s, transform 0.4s
+    }
+
+    .pkg-card:not(.active) .pkg-img {
+      filter: grayscale(80%) brightness(0.7);
+      transform: scale(1.05)
+    }
+
+    .pkg-card.active .pkg-img {
+      filter: none;
+      transform: scale(1)
+    }
+
+    .pkg-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%)
+    }
+
+    .pkg-vert {
+      position: absolute;
+      bottom: 20px;
+      left: 16px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      transition: opacity 0.3s;
+    }
+
+    .pkg-card.active .pkg-vert {
+      opacity: 0
+    }
+
+    .pkg-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px
+    }
+
+    .pkg-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.3s 0.1s
+    }
+
+    .pkg-card.active .pkg-tag {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .pkg-name {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s 0.15s
+    }
+
+    .pkg-card.active .pkg-name {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .pkg-desc {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s 0.2s;
+      max-width: 320px
+    }
+
+    .pkg-card.active .pkg-desc {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .pkg-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s 0.25s
+    }
+
+    .pkg-card.active .pkg-meta {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .pkg-price {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold)
+    }
+
+    .pkg-nights {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6)
+    }
+
+    .pkg-btn {
+      margin-left: auto;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .pkg-btn:hover {
+      background: #fff;
+      color: #000
+    }
+
+    /* ═══════════ BENTO GALLERY ═══════════ */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 12px;
+    }
+
+    .bento-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #e0dbd4;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s, box-shadow 0.3s;
+    }
+
+    .bento-item.vis {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .bento-item:nth-child(1) {
+      grid-column: span 1;
+      grid-row: span 2
+    }
+
+    .bento-item:nth-child(2) {
+      grid-column: span 2;
+      grid-row: span 1
+    }
+
+    .bento-item:nth-child(3) {
+      grid-column: span 1;
+      grid-row: span 1
+    }
+
+    .bento-item:nth-child(4) {
+      grid-column: span 1;
+      grid-row: span 1
+    }
+
+    .bento-item:nth-child(5) {
+      grid-column: span 2;
+      grid-row: span 1
+    }
+
+    .bento-item:nth-child(6) {
+      grid-column: span 1;
+      grid-row: span 1
+    }
+
+    .bento-item img,
+    .bento-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s
+    }
+
+    .bento-item:hover img,
+    .bento-item:hover video {
+      transform: scale(1.06)
+    }
+
+    .bento-ov {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      transition: background 0.3s;
+    }
+
+    .bento-item:hover .bento-ov {
+      background: rgba(0, 0, 0, 0.42)
+    }
+
+    .bento-label {
+      font-family: var(--display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s
+    }
+
+    .bento-item:hover .bento-label {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .bento-item:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2)
+    }
+
+    /* ═══════════ WHY US ═══════════ */
+    .why-section {
+      background: var(--off);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 32px 16px
+    }
+
+    .why-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .why-title {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px
+    }
+
+    .why-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55
+    }
+
+    /* ═══════════ FOOTER ═══════════ */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 48px 40px 28px
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto 36px
+    }
+
+    .footer-brand .logo {
+      color: #fff;
+      margin-bottom: 12px;
+      display: block
+    }
+
+    .footer-brand .logo span {
+      color: var(--gold)
+    }
+
+    .footer-brand p {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 220px
+    }
+
+    .footer-col h4 {
+      font-family: var(--display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 14px
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 8px;
+      transition: color 0.2s
+    }
+
+    .footer-col a:hover {
+      color: #fff
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.35)
+    }
+
+    /* ═══════════ ANIMATIONS ═══════════ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ═══════════ PANEL SYSTEM ═══════════ */
+    .sw-panel {
+      display: none
+    }
+
+    .sw-panel.active {
+      display: block
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════ HEADER ══════ -->
+  <header id="header">
+    <a href="#" class="logo">Platinum<span>JET</span></a>
+    <nav class="header-nav">
+      <button class="hnav-item active">Flights<span class="hnav-dot"></span></button>
+      <button class="hnav-item">Hotels</button>
+      <button class="hnav-item">Trains</button>
+      <button class="hnav-item">Buses</button>
+      <button class="hnav-item">Holidays</button>
+      <button class="hnav-item">Cruise</button>
+      <button class="hnav-item" style="color:var(--gold)">✦ Private Jet</button>
+    </nav>
+    <div class="header-right">
+      <button class="btn-login">Sign In</button>
+      <button class="btn-signup">Get Started</button>
+    </div>
+  </header>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="hero">
+    <video class="hero-video" autoplay loop muted playsinline>
+      <source src="public/video/herovideo1.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-body">
+      <div class="hero-pill">
+        <div class="hero-pill-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+          </svg>
+        </div>
+        <span>1.2 Crore+ Happy Travellers</span>
+      </div>
+      <h1 class="hero-h1">Travel<br><em>Reimagined</em></h1>
+      <p class="hero-sub">Curated luxury for those who demand more than a destination — they demand a story.</p>
+    </div>
+
+    <!-- SEARCH WIDGET -->
+    <div class="search-widget">
+      <div class="sw-tabs">
+        <button class="sw-tab active" onclick="swTab('flights',this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+          </svg>
+          Flights
+        </button>
+        <button class="sw-tab" onclick="swTab('hotels',this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Hotels
+        </button>
+        <button class="sw-tab" onclick="swTab('trains',this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="3" width="16" height="16" rx="2" />
+            <circle cx="8.5" cy="15.5" r="1.5" />
+            <circle cx="15.5" cy="15.5" r="1.5" />
+            <path d="M8 10h8" />
+          </svg>
+          Trains
+        </button>
+        <button class="sw-tab" onclick="swTab('buses',this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="4" width="20" height="14" rx="2" />
+            <circle cx="7" cy="18" r="2" />
+            <circle cx="17" cy="18" r="2" />
+            <line x1="2" y1="8" x2="22" y2="8" />
+          </svg>
+          Buses
+        </button>
+        <button class="sw-tab" onclick="swTab('holidays',this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path
+              d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z" />
+          </svg>
+          Holidays
+        </button>
+        <button class="sw-tab sw-tab-vip" onclick="swTab('jet',this)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+          Private Jet
+        </button>
+      </div>
+
+      <!-- FLIGHTS -->
+      <div class="sw-body sw-panel active" id="panel-flights">
+        <div class="sw-trip-tabs">
+          <button class="sw-ttab active" onclick="tripTab(this,'flights','ow')">One Way</button>
+          <button class="sw-ttab" onclick="tripTab(this,'flights','rt')">Round Trip</button>
+          <button class="sw-ttab" onclick="tripTab(this,'flights','mc')">Multi City</button>
+        </div>
+        <div class="sw-fields">
+          <div class="sw-field" onclick="openPop(event,'pop-ff')">
+            <div class="sw-field-label">From</div>
+            <div class="sw-field-val" id="vff">Delhi, DEL</div>
+            <div class="sw-field-sub" id="sff">Indira Gandhi International</div>
+            <div class="sw-popup" id="pop-ff" onclick="e.stopPropagation()">
+              <div class="pop-title">Popular Origins</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pick('ff','Delhi, DEL','Indira Gandhi Intl','pop-ff')">Delhi,
+                  DEL<span>Indira Gandhi International</span></div>
+                <div class="pop-item" onclick="pick('ff','Mumbai, BOM','Chhatrapati Shivaji Intl','pop-ff')">Mumbai,
+                  BOM<span>Chhatrapati Shivaji International</span></div>
+                <div class="pop-item" onclick="pick('ff','Bangalore, BLR','Kempegowda International','pop-ff')">
+                  Bangalore, BLR<span>Kempegowda International</span></div>
+                <div class="pop-item" onclick="pick('ff','Hyderabad, HYD','Rajiv Gandhi International','pop-ff')">
+                  Hyderabad, HYD<span>Rajiv Gandhi International</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="sw-swap" onclick="swapF()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
+          </button>
+          <div class="sw-field" onclick="openPop(event,'pop-ft')">
+            <div class="sw-field-label">To</div>
+            <div class="sw-field-val ph" id="vft">Where to?</div>
+            <div class="sw-field-sub" id="sft">City or airport</div>
+            <div class="sw-popup" id="pop-ft" onclick="e.stopPropagation()">
+              <div class="pop-title">Popular Destinations</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pick('ft','Dubai, DXB','Dubai International','pop-ft')">Dubai,
+                  DXB<span>Dubai International</span></div>
+                <div class="pop-item" onclick="pick('ft','Paris, CDG','Charles de Gaulle','pop-ft')">Paris,
+                  CDG<span>Charles de Gaulle Airport</span></div>
+                <div class="pop-item" onclick="pick('ft','Maldives, MLE','Velana International','pop-ft')">Maldives,
+                  MLE<span>Velana International</span></div>
+                <div class="pop-item" onclick="pick('ft','Singapore, SIN','Changi Airport','pop-ft')">Singapore,
+                  SIN<span>Changi Airport</span></div>
+                <div class="pop-item" onclick="pick('ft','London, LHR','Heathrow Airport','pop-ft')">London,
+                  LHR<span>Heathrow Airport</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-fd')">
+            <div class="sw-field-label">Departure</div>
+            <div class="sw-field-val" id="vfd">31 Mar</div>
+            <div class="sw-field-sub" id="sfd">Tuesday</div>
+            <div class="sw-popup" id="pop-fd" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-fd"></div>
+            </div>
+          </div>
+          <div class="sw-field" id="field-fret" onclick="openPop(event,'pop-fr')" style="display:none">
+            <div class="sw-field-label">Return</div>
+            <div class="sw-field-val ph" id="vfr">Add date</div>
+            <div class="sw-field-sub" id="sfr">Tap to select</div>
+            <div class="sw-popup" id="pop-fr" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-fr"></div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-fpax')">
+            <div class="sw-field-label">Travellers & Class</div>
+            <div class="sw-field-val" id="vfpax">1 Traveller</div>
+            <div class="sw-field-sub" id="sfclass">Economy</div>
+            <div class="sw-popup right" id="pop-fpax" onclick="e.stopPropagation()" style="min-width:270px">
+              <div class="pop-title">Passengers</div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Adults</div>
+                  <div class="cnt-sub">12+ yrs</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjP('a',-1)">−</button><span class="cnt-val"
+                    id="pax-a">1</span><button class="cnt-btn" onclick="adjP('a',1)">+</button></div>
+              </div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Children</div>
+                  <div class="cnt-sub">2–11 yrs</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjP('c',-1)">−</button><span class="cnt-val"
+                    id="pax-c">0</span><button class="cnt-btn" onclick="adjP('c',1)">+</button></div>
+              </div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Infants</div>
+                  <div class="cnt-sub">Under 2</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjP('i',-1)">−</button><span class="cnt-val"
+                    id="pax-i">0</span><button class="cnt-btn" onclick="adjP('i',1)">+</button></div>
+              </div>
+              <div style="margin-top:12px">
+                <div class="pop-title" style="margin-bottom:6px">Cabin Class</div>
+                <div class="cls-grid">
+                  <button class="cls-btn sel" onclick="selCls(this,'Economy')">Economy</button>
+                  <button class="cls-btn" onclick="selCls(this,'Premium Eco')">Premium Eco</button>
+                  <button class="cls-btn" onclick="selCls(this,'Business')">Business</button>
+                  <button class="cls-btn" onclick="selCls(this,'First Class')">First Class</button>
+                </div>
+              </div>
+              <button class="done-btn" onclick="closePop('pop-fpax')">Done</button>
+            </div>
+          </div>
+        </div>
+        <div class="sw-search-row">
+          <button class="sw-search-btn" onclick="doSearch('flights')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            Search Flights
+          </button>
+        </div>
+      </div>
+
+      <!-- HOTELS -->
+      <div class="sw-body sw-panel" id="panel-hotels">
+        <div class="sw-fields" style="flex-wrap:nowrap">
+          <div class="sw-field" style="flex:2" onclick="openPop(event,'pop-hcity')">
+            <div class="sw-field-label">City, Property or Location</div>
+            <div class="sw-field-val" id="vhcity">Goa</div>
+            <div class="sw-field-sub" id="shcity">India</div>
+            <div class="sw-popup" id="pop-hcity" onclick="e.stopPropagation()">
+              <div class="pop-title">Popular Destinations</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickH('Goa','India','pop-hcity')">Goa<span>India</span></div>
+                <div class="pop-item" onclick="pickH('Dubai','UAE','pop-hcity')">Dubai<span>UAE</span></div>
+                <div class="pop-item" onclick="pickH('Maldives','South Asia','pop-hcity')">Maldives<span>South
+                    Asia</span></div>
+                <div class="pop-item" onclick="pickH('Paris','France','pop-hcity')">Paris<span>France</span></div>
+                <div class="pop-item" onclick="pickH('Bali','Indonesia','pop-hcity')">Bali<span>Indonesia</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-hci')">
+            <div class="sw-field-label">Check-In</div>
+            <div class="sw-field-val" id="vhci">31 Mar '26</div>
+            <div class="sw-field-sub" id="shci">Tuesday</div>
+            <div class="sw-popup" id="pop-hci" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-hci"></div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-hco')">
+            <div class="sw-field-label">Check-Out</div>
+            <div class="sw-field-val" id="vhco">01 Apr '26</div>
+            <div class="sw-field-sub" id="shco">Wednesday</div>
+            <div class="sw-popup" id="pop-hco" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-hco"></div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-hguest')">
+            <div class="sw-field-label">Rooms & Guests</div>
+            <div class="sw-field-val" id="vhguest">1 Rm · 2 Adults</div>
+            <div class="sw-field-sub">Standard Room</div>
+            <div class="sw-popup right" id="pop-hguest" onclick="e.stopPropagation()" style="min-width:250px">
+              <div class="pop-title">Rooms & Guests</div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Rooms</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjH('r',-1)">−</button><span class="cnt-val"
+                    id="hr">1</span><button class="cnt-btn" onclick="adjH('r',1)">+</button></div>
+              </div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Adults</div>
+                  <div class="cnt-sub">12+ yrs</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjH('a',-1)">−</button><span class="cnt-val"
+                    id="ha">2</span><button class="cnt-btn" onclick="adjH('a',1)">+</button></div>
+              </div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Children</div>
+                  <div class="cnt-sub">0–11 yrs</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjH('c',-1)">−</button><span class="cnt-val"
+                    id="hc">0</span><button class="cnt-btn" onclick="adjH('c',1)">+</button></div>
+              </div>
+              <button class="done-btn" onclick="closePop('pop-hguest')">Done</button>
+            </div>
+          </div>
+        </div>
+        <div class="sw-search-row"><button class="sw-search-btn" onclick="doSearch('hotels')"><svg width="16"
+              height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>Search Hotels</button></div>
+      </div>
+
+      <!-- TRAINS -->
+      <div class="sw-body sw-panel" id="panel-trains">
+        <div class="sw-fields">
+          <div class="sw-field" onclick="openPop(event,'pop-tf')">
+            <div class="sw-field-label">From Station</div>
+            <div class="sw-field-val" id="vtf">New Delhi</div>
+            <div class="sw-field-sub">NDLS</div>
+            <div class="sw-popup" id="pop-tf" onclick="e.stopPropagation()">
+              <div class="pop-title">Stations</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickT('f','New Delhi','NDLS','pop-tf')">New Delhi<span>NDLS</span></div>
+                <div class="pop-item" onclick="pickT('f','Mumbai Central','BCT','pop-tf')">Mumbai
+                  Central<span>BCT</span></div>
+                <div class="pop-item" onclick="pickT('f','Chennai Central','MAS','pop-tf')">Chennai
+                  Central<span>MAS</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="sw-swap" onclick="swapT()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg></button>
+          <div class="sw-field" onclick="openPop(event,'pop-tt')">
+            <div class="sw-field-label">To Station</div>
+            <div class="sw-field-val ph" id="vtt">Destination</div>
+            <div class="sw-field-sub" id="stt">Station code</div>
+            <div class="sw-popup" id="pop-tt" onclick="e.stopPropagation()">
+              <div class="pop-title">Stations</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickT('t','Agra Cantt','AGC','pop-tt')">Agra Cantt<span>AGC</span></div>
+                <div class="pop-item" onclick="pickT('t','Jaipur','JP','pop-tt')">Jaipur<span>JP</span></div>
+                <div class="pop-item" onclick="pickT('t','Varanasi Jn','BSB','pop-tt')">Varanasi
+                  Junction<span>BSB</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-td')">
+            <div class="sw-field-label">Travel Date</div>
+            <div class="sw-field-val" id="vtd">31 Mar '26</div>
+            <div class="sw-field-sub" id="std">Tuesday</div>
+            <div class="sw-popup" id="pop-td" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-td"></div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-tq')">
+            <div class="sw-field-label">Quota</div>
+            <div class="sw-field-val" id="vtq">General</div>
+            <div class="sw-field-sub">All Classes</div>
+            <div class="sw-popup right" id="pop-tq" onclick="e.stopPropagation()">
+              <div class="pop-title">Quota</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickQ('General','All berths','pop-tq')">General<span>All berths</span>
+                </div>
+                <div class="pop-item" onclick="pickQ('Tatkal','On-demand','pop-tq')">Tatkal<span>Premium
+                    on-demand</span></div>
+                <div class="pop-item" onclick="pickQ('Senior Citizen','60+ yrs','pop-tq')">Senior Citizen<span>60+
+                    years</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sw-search-row"><button class="sw-search-btn" onclick="doSearch('trains')"><svg width="16"
+              height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>Search Trains</button></div>
+      </div>
+
+      <!-- BUSES -->
+      <div class="sw-body sw-panel" id="panel-buses">
+        <div class="sw-fields">
+          <div class="sw-field" onclick="openPop(event,'pop-bf')">
+            <div class="sw-field-label">From</div>
+            <div class="sw-field-val" id="vbf">Delhi</div>
+            <div class="sw-field-sub">ISBT Kashmiri Gate</div>
+            <div class="sw-popup" id="pop-bf" onclick="e.stopPropagation()">
+              <div class="pop-title">Popular Origins</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickB('f','Delhi','ISBT Kashmiri Gate','pop-bf')">Delhi<span>ISBT
+                    Kashmiri Gate</span></div>
+                <div class="pop-item" onclick="pickB('f','Mumbai','Borivali West','pop-bf')">Mumbai<span>Borivali
+                    West</span></div>
+                <div class="pop-item" onclick="pickB('f','Bangalore','Majestic','pop-bf')">
+                  Bangalore<span>Majestic</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="sw-swap" onclick="swapB()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg></button>
+          <div class="sw-field" onclick="openPop(event,'pop-bt')">
+            <div class="sw-field-label">To</div>
+            <div class="sw-field-val ph" id="vbt">Where to?</div>
+            <div class="sw-field-sub" id="sbt">City</div>
+            <div class="sw-popup" id="pop-bt" onclick="e.stopPropagation()">
+              <div class="pop-title">Popular Destinations</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickB('t','Jaipur','Sindhi Camp','pop-bt')">Jaipur<span>Sindhi
+                    Camp</span></div>
+                <div class="pop-item" onclick="pickB('t','Manali','Private Bus Stand','pop-bt')">Manali<span>Private
+                    Stand</span></div>
+                <div class="pop-item" onclick="pickB('t','Goa','Panjim','pop-bt')">Goa<span>Panjim</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-bd')">
+            <div class="sw-field-label">Travel Date</div>
+            <div class="sw-field-val" id="vbd">31 Mar '26</div>
+            <div class="sw-field-sub" id="sbd">Tuesday</div>
+            <div class="sw-popup" id="pop-bd" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-bd"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sw-search-row"><button class="sw-search-btn" onclick="doSearch('buses')"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>Search Buses</button></div>
+      </div>
+
+      <!-- HOLIDAYS -->
+      <div class="sw-body sw-panel" id="panel-holidays">
+        <div class="sw-fields">
+          <div class="sw-field" style="flex:2" onclick="openPop(event,'pop-hol')">
+            <div class="sw-field-label">Going To</div>
+            <div class="sw-field-val ph" id="vhol">Search destination</div>
+            <div class="sw-field-sub">City, country, or region</div>
+            <div class="sw-popup" id="pop-hol" onclick="e.stopPropagation()">
+              <div class="pop-title">Trending Holidays</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pickHol('Bali, Indonesia','4N/5D packages','pop-hol')">Bali,
+                  Indonesia<span>4N/5D packages from ₹28,000</span></div>
+                <div class="pop-item" onclick="pickHol('Maldives','3N/4D packages','pop-hol')">Maldives<span>3N/4D from
+                    ₹35,000</span></div>
+                <div class="pop-item" onclick="pickHol('Europe Tour','10N/11D packages','pop-hol')">Europe
+                  Tour<span>10N/11D from ₹95,000</span></div>
+                <div class="pop-item" onclick="pickHol('Rajasthan','5N/6D packages','pop-hol')">Rajasthan<span>5N/6D
+                    from ₹18,000</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-holdate')">
+            <div class="sw-field-label">Travel Date</div>
+            <div class="sw-field-val" id="vholdate">Apr '26</div>
+            <div class="sw-field-sub">Flexible dates</div>
+            <div class="sw-popup" id="pop-holdate" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-holdate"></div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-holpax')">
+            <div class="sw-field-label">Travellers</div>
+            <div class="sw-field-val" id="vholpax">2 Adults</div>
+            <div class="sw-field-sub">1 Room</div>
+            <div class="sw-popup right" id="pop-holpax" onclick="e.stopPropagation()" style="min-width:250px">
+              <div class="pop-title">Travellers</div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Adults</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjHol('a',-1)">−</button><span class="cnt-val"
+                    id="hola">2</span><button class="cnt-btn" onclick="adjHol('a',1)">+</button></div>
+              </div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Children</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjHol('c',-1)">−</button><span class="cnt-val"
+                    id="holc">0</span><button class="cnt-btn" onclick="adjHol('c',1)">+</button></div>
+              </div><button class="done-btn" onclick="closePop('pop-holpax')">Done</button>
+            </div>
+          </div>
+        </div>
+        <div class="sw-search-row"><button class="sw-search-btn" style="background:#1A9E5F"
+            onclick="doSearch('holidays')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>Search Holiday Packages</button></div>
+      </div>
+
+      <!-- PRIVATE JET -->
+      <div class="sw-body sw-panel" id="panel-jet">
+        <div
+          style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#0D1B4B,#1A2E6B);border-radius:10px;margin-bottom:16px">
+          <div
+            style="width:40px;height:40px;border-radius:10px;background:rgba(212,175,55,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg></div>
+          <div>
+            <div style="font-family:var(--display);font-size:0.95rem;font-weight:700;color:#fff">Private Jet Charter
+            </div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:2px">Exclusive, on-demand aviation ·
+              Door-to-door luxury</div>
+          </div>
+        </div>
+        <div class="sw-fields">
+          <div class="sw-field" onclick="openPop(event,'pop-jf')">
+            <div class="sw-field-label">From</div>
+            <div class="sw-field-val" id="vjf">Delhi, DEL</div>
+            <div class="sw-field-sub">Indira Gandhi Intl</div>
+            <div class="sw-popup" id="pop-jf" onclick="e.stopPropagation()">
+              <div class="pop-title">Origin</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pick('jf','Delhi, DEL','Indira Gandhi Intl','pop-jf')">Delhi, DEL</div>
+                <div class="pop-item" onclick="pick('jf','Mumbai, BOM','Chhatrapati Shivaji','pop-jf')">Mumbai, BOM
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="sw-swap" onclick="swapJ()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg></button>
+          <div class="sw-field" onclick="openPop(event,'pop-jt')">
+            <div class="sw-field-label">To</div>
+            <div class="sw-field-val ph" id="vjt">Destination</div>
+            <div class="sw-field-sub">Airport</div>
+            <div class="sw-popup" id="pop-jt" onclick="e.stopPropagation()">
+              <div class="pop-title">Destination</div>
+              <div class="pop-list">
+                <div class="pop-item" onclick="pick('jt','Paris, CDG','Charles de Gaulle','pop-jt')">Paris, CDG</div>
+                <div class="pop-item" onclick="pick('jt','London, LHR','Heathrow Airport','pop-jt')">London, LHR</div>
+                <div class="pop-item" onclick="pick('jt','Dubai, DXB','Dubai International','pop-jt')">Dubai, DXB</div>
+              </div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-jdate')">
+            <div class="sw-field-label">Date</div>
+            <div class="sw-field-val ph" id="vjdate">Select date</div>
+            <div class="sw-field-sub">—</div>
+            <div class="sw-popup" id="pop-jdate" onclick="e.stopPropagation()" style="min-width:290px">
+              <div id="cal-jdate"></div>
+            </div>
+          </div>
+          <div class="sw-field" onclick="openPop(event,'pop-jpax')">
+            <div class="sw-field-label">Passengers</div>
+            <div class="sw-field-val" id="vjpax">4 Pax</div>
+            <div class="sw-field-sub" id="sjacc">Light Jet</div>
+            <div class="sw-popup right" id="pop-jpax" onclick="e.stopPropagation()" style="min-width:270px">
+              <div class="pop-title">Passengers</div>
+              <div class="cnt-row">
+                <div>
+                  <div class="cnt-label">Passengers</div>
+                </div>
+                <div class="cnt-ctrl"><button class="cnt-btn" onclick="adjJ(-1)">−</button><span class="cnt-val"
+                    id="jpax">4</span><button class="cnt-btn" onclick="adjJ(1)">+</button></div>
+              </div>
+              <div style="margin-top:12px">
+                <div class="pop-title" style="margin-bottom:6px">Aircraft</div>
+                <div class="cls-grid"><button class="cls-btn sel" onclick="selAC(this,'Light Jet')">Light
+                    Jet</button><button class="cls-btn" onclick="selAC(this,'Midsize Jet')">Midsize Jet</button><button
+                    class="cls-btn" onclick="selAC(this,'Heavy Jet')">Heavy Jet</button><button class="cls-btn"
+                    onclick="selAC(this,'Ultra Long')">Ultra Long</button></div>
+              </div><button class="done-btn" onclick="closePop('pop-jpax')">Done</button>
+            </div>
+          </div>
+        </div>
+        <div class="sw-search-row"><button class="sw-search-btn gold" onclick="doSearch('jet')"><svg width="16"
+              height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+            </svg>Request Charter Quote</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ TRUST BAR ══════ -->
+  <div class="trust-bar" style="margin-top:40px">
+    <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>Safe & Secure Payments</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>24/7 Customer Support</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>1.2 Crore+ Happy Travellers</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+      </svg>Best Price Guarantee</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </svg>500+ Airlines & Hotels</div>
+  </div>
+
+  <!-- ══════ OFFERS ══════ -->
+  <div class="offers-strip">
+    <div class="offers-inner">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <div
+            style="font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">
+            Exclusive</div>
+          <div style="font-family:var(--display);font-size:1.8rem;font-weight:800;color:#fff;letter-spacing:-0.02em">
+            Best Deals & Offers</div>
+        </div>
+        <a href="#" style="font-size:0.82rem;font-weight:700;color:rgba(255,255,255,0.6)">View All →</a>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-card">
+          <div class="offer-badge">Flash Sale</div>
+          <div class="offer-title">Dubai Getaway</div>
+          <div class="offer-desc">5N/6D with flights, hotel & transfers included</div>
+          <div class="offer-price">₹42,999 <span>/ person</span></div>
+          <div class="offer-old">₹68,000</div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge" style="background:#E03535;color:#fff">Hot Deal</div>
+          <div class="offer-title">Maldives Escape</div>
+          <div class="offer-desc">3N/4D water villa with all meals included</div>
+          <div class="offer-price">₹89,999 <span>/ couple</span></div>
+          <div class="offer-old">₹1,40,000</div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge" style="background:#1A9E5F;color:#fff">New</div>
+          <div class="offer-title">Europe Explorer</div>
+          <div class="offer-desc">10N/11D covering Paris, Rome, Barcelona</div>
+          <div class="offer-price">₹1,19,999 <span>/ person</span></div>
+          <div class="offer-old">₹1,80,000</div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-badge" style="background:rgba(255,255,255,0.15);color:#fff">Premium</div>
+          <div class="offer-title">Private Jet Charter</div>
+          <div class="offer-desc">Delhi → Dubai non-stop, 6-seat light jet</div>
+          <div class="offer-price">₹8,50,000 <span>/ charter</span></div>
+          <div class="offer-old">₹11,00,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ TOP DESTINATIONS ══════ -->
+  <div style="background:#fff;border-bottom:1px solid var(--border)">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Explore</div>
+          <div class="section-title">Top Destinations</div>
+        </div>
+        <a href="#" class="section-link">View All Destinations →</a>
+      </div>
+      <div class="dest-grid">
+        <div class="dest-card"><img
+            src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&fit=crop&q=80" alt="Maldives">
+          <div class="dest-grad"></div>
+          <div class="dest-info">
+            <div class="dest-city">Maldives</div>
+            <div class="dest-from">From <strong>₹35,000</strong></div>
+          </div>
+        </div>
+        <div class="dest-card"><img
+            src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&fit=crop&q=80" alt="Dubai">
+          <div class="dest-grad"></div>
+          <div class="dest-info">
+            <div class="dest-city">Dubai</div>
+            <div class="dest-from">From <strong>₹28,000</strong></div>
+          </div>
+        </div>
+        <div class="dest-card"><img
+            src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=400&fit=crop&q=80" alt="Paris">
+          <div class="dest-grad"></div>
+          <div class="dest-info">
+            <div class="dest-city">Paris</div>
+            <div class="dest-from">From <strong>₹65,000</strong></div>
+          </div>
+        </div>
+        <div class="dest-card"><img
+            src="https://images.unsplash.com/photo-1533050487297-09b450131914?w=400&fit=crop&q=80" alt="Bali">
+          <div class="dest-grad"></div>
+          <div class="dest-info">
+            <div class="dest-city">Bali</div>
+            <div class="dest-from">From <strong>₹22,000</strong></div>
+          </div>
+        </div>
+        <div class="dest-card"><img
+            src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&fit=crop&q=80" alt="Tokyo">
+          <div class="dest-grad"></div>
+          <div class="dest-info">
+            <div class="dest-city">Tokyo</div>
+            <div class="dest-from">From <strong>₹58,000</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PREMIUM PACKAGES ══════ -->
+  <div style="background:var(--off);border-bottom:1px solid var(--border)">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Curated</div>
+          <div class="section-title">Premium Packages</div>
+        </div>
+        <a href="#" class="section-link">All Packages →</a>
+      </div>
+      <div class="pkg-grid" id="pkg-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════ VISUAL JOURNAL ══════ -->
+  <div style="background:#fff;border-bottom:1px solid var(--border)">
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Gallery</div>
+          <div class="section-title">Visual Journal</div>
+        </div>
+      </div>
+      <div class="bento-grid" id="bento-grid"></div>
+    </div>
+  </div>
+
+  <!-- ══════ WHY US ══════ -->
+  <div class="why-section">
+    <div class="section">
+      <div style="text-align:center;margin-bottom:40px">
+        <div class="section-label" style="display:block;margin:0 auto 6px">Why PlatinumJET</div>
+        <div class="section-title">Travel Smarter, Travel Better</div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)"
+              stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg></div>
+          <div class="why-title">100% Secure Booking</div>
+          <div class="why-desc">SSL encrypted payments with fraud protection on every transaction</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)"
+              stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg></div>
+          <div class="why-title">Best Price Guarantee</div>
+          <div class="why-desc">Find it cheaper elsewhere? We'll match the price, no questions asked</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A9E5F"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg></div>
+          <div class="why-title">24/7 Support</div>
+          <div class="why-desc">Round the clock assistance via chat, call or email — wherever you are</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E03535"
+              stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg></div>
+          <div class="why-title">Handpicked Hotels</div>
+          <div class="why-desc">Every property personally verified for quality, comfort and value</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Platinum<span>JET</span></span>
+        <p>India's premium travel platform for flights, hotels, trains and exclusive private jet charters.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a><a href="#">Contact Us</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Flights</a><a href="#">Hotels</a><a href="#">Trains</a><a href="#">Private Jet</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 PlatinumJET. All rights reserved.</div>
+      <div style="display:flex;gap:6px">
+        <div
+          style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+          </svg></div>
+        <div
+          style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+          </svg></div>
+        <div
+          style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ════ TAB SWITCHING ════ */
+    function swTab(id, btn) {
+      document.querySelectorAll('.sw-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.sw-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+      closeAllPops();
+    }
+    function tripTab(btn, svc, type) {
+      btn.closest('.sw-panel').querySelectorAll('.sw-ttab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      if (svc === 'flights') {
+        document.getElementById('field-fret').style.display = type === 'rt' ? 'block' : 'none';
+      }
+    }
+
+    /* ════ POPUP SYSTEM ════ */
+    function openPop(e, id) {
+      e.stopPropagation();
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains('open');
+      closeAllPops();
+      if (!isOpen) el.classList.add('open');
+    }
+    function closePop(id) { document.getElementById(id).classList.remove('open') }
+    function closeAllPops() { document.querySelectorAll('.sw-popup').forEach(p => p.classList.remove('open')) }
+    document.addEventListener('click', closeAllPops);
+
+    /* ════ CALENDAR ════ */
+    const CS = {};
+    const ML = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const WD = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const NOW = new Date();
+
+    function initCal(id) { CS[id] = { y: NOW.getFullYear(), m: NOW.getMonth(), sel: null }; renderCal(id) }
+    function renderCal(id) {
+      const el = document.getElementById(id); if (!el) return;
+      const s = CS[id];
+      const fd = new Date(s.y, s.m, 1).getDay();
+      const dim = new Date(s.y, s.m + 1, 0).getDate();
+      const tod = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+      let h = WD.map(d => `<div class="cal-wday">${d}</div>`).join('');
+      for (let i = 0; i < fd; i++)h += `<div class="cal-day emp"></div>`;
+      for (let d = 1; d <= dim; d++) {
+        const dt = new Date(s.y, s.m, d);
+        const past = dt < tod, today = d === NOW.getDate() && s.m === NOW.getMonth() && s.y === NOW.getFullYear();
+        const sel = s.sel && d === s.sel.getDate() && s.m === s.sel.getMonth() && s.y === s.sel.getFullYear();
+        let cls = 'cal-day'; if (today) cls += ' today'; if (sel) cls += ' sel'; if (past) cls += ' dis';
+        h += `<div class="${cls}"${!past ? ` onclick="calPick('${id}',${d})"` : ''}>${d}</div>`;
+      }
+      el.innerHTML = `<div class="cal-nav"><button class="cal-nav-btn" onclick="calNav('${id}',-1)">‹</button><span class="cal-title">${ML[s.m]} ${s.y}</span><button class="cal-nav-btn" onclick="calNav('${id}',1)">›</button></div><div class="cal-grid">${h}</div>`;
+    }
+    function calNav(id, d) {
+      const s = CS[id]; s.m += d;
+      if (s.m > 11) { s.m = 0; s.y++ } if (s.m < 0) { s.m = 11; s.y-- }
+      if (s.y < NOW.getFullYear() || (s.y === NOW.getFullYear() && s.m < NOW.getMonth())) { s.m = NOW.getMonth(); s.y = NOW.getFullYear() }
+      renderCal(id);
+    }
+    function calPick(id, day) {
+      const s = CS[id]; s.sel = new Date(s.y, s.m, day); renderCal(id);
+      const lbl = `${day} ${MS[s.m]} '${String(s.y).slice(2)}`;
+      const dn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][s.sel.getDay()];
+      const m = { 'cal-fd': () => { sf('vfd', `${day} ${MS[s.m]}`); sf('sfd', dn) }, 'cal-fr': () => { sf('vfr', `${day} ${MS[s.m]}`, 1); sf('sfr', dn) }, 'cal-hci': () => { sf('vhci', lbl); sf('shci', dn) }, 'cal-hco': () => { sf('vhco', lbl); sf('shco', dn) }, 'cal-td': () => { sf('vtd', lbl); sf('std', dn) }, 'cal-bd': () => { sf('vbd', lbl); sf('sbd', dn) }, 'cal-jdate': () => { sf('vjdate', lbl); sf('sjd', dn) }, 'cal-holdate': () => { sf('vholdate', lbl) } };
+      if (m[id]) m[id]();
+      setTimeout(() => { const c = document.getElementById(id); if (c) { const p = c.closest('.sw-popup'); if (p) p.classList.remove('open') } }, 200);
+    }
+    function sf(id, val, ph) { const el = document.getElementById(id); if (!el) return; el.textContent = val; if (ph) el.classList.add('ph'); else el.classList.remove('ph') }
+
+    // Init all calendars
+    ['cal-fd', 'cal-fr', 'cal-hci', 'cal-hco', 'cal-td', 'cal-bd', 'cal-jdate', 'cal-holdate'].forEach(initCal);
+
+    /* ════ FIELD HELPERS ════ */
+    function pick(fid, val, sub, pid) { const v = document.getElementById('v' + fid), s = document.getElementById('s' + fid); if (v) { v.textContent = val; v.classList.remove('ph') } if (s) s.textContent = sub; closePop(pid) }
+    function pickH(city, ctry, pid) { document.getElementById('vhcity').textContent = city; document.getElementById('shcity').textContent = ctry; closePop(pid) }
+    function pickT(d, name, code, pid) { if (d === 'f') { sf('vtf', name); sf('stf', code) } else { sf('vtt', name, 1); sf('stt', code) } closePop(pid) }
+    function pickB(d, city, sub, pid) { if (d === 'f') { sf('vbf', city); sf('sbf', sub) } else { sf('vbt', city, 1); sf('sbt', sub) } closePop(pid) }
+    function pickQ(n, s, pid) { sf('vtq', n); sf('stq', s); closePop(pid) }
+    function pickHol(dest, sub, pid) { sf('vhol', dest); sf('shol', sub); document.getElementById('vhol').classList.remove('ph'); closePop(pid) }
+
+    function swapF() { const vf = document.getElementById('vff'), vt = document.getElementById('vft'), sf2 = document.getElementById('sff'), st = document.getElementById('sft'), t = vf.textContent; vf.textContent = vt.textContent; vt.textContent = t; const ts = sf2.textContent; sf2.textContent = st.textContent; st.textContent = ts; vf.classList.remove('ph'); vt.classList.remove('ph') }
+    function swapT() { const vf = document.getElementById('vtf'), vt = document.getElementById('vtt'), t = vf.textContent; vf.textContent = vt.textContent; vt.textContent = t; vf.classList.remove('ph'); vt.classList.remove('ph') }
+    function swapB() { const vf = document.getElementById('vbf'), vt = document.getElementById('vbt'), t = vf.textContent; vf.textContent = vt.textContent; vt.textContent = t; vf.classList.remove('ph'); vt.classList.remove('ph') }
+    function swapJ() { const vf = document.getElementById('vjf'), vt = document.getElementById('vjt'), t = vf.textContent; vf.textContent = vt.textContent; vt.textContent = t; vf.classList.remove('ph'); vt.classList.remove('ph') }
+
+    /* ════ COUNTERS ════ */
+    const PAX = { a: 1, c: 0, i: 0 };
+    function adjP(k, d) { PAX[k] = Math.max(k === 'a' ? 1 : 0, PAX[k] + d); document.getElementById('pax-' + k).textContent = PAX[k]; document.getElementById('vfpax').textContent = (PAX.a + PAX.c + PAX.i) + ' Traveller' + (PAX.a + PAX.c + PAX.i > 1 ? 's' : '') }
+    function selCls(btn, c) { btn.closest('.cls-grid').querySelectorAll('.cls-btn').forEach(b => b.classList.remove('sel')); btn.classList.add('sel'); document.getElementById('sfclass').textContent = c }
+
+    const HG = { r: 1, a: 2, c: 0 };
+    function adjH(k, d) { HG[k] = Math.max(k === 'c' ? 0 : 1, HG[k] + d); document.getElementById('h' + k).textContent = HG[k]; document.getElementById('vhguest').textContent = `${HG.r} Rm · ${HG.a} Adult${HG.a > 1 ? 's' : ''}` }
+
+    const HOLPAX = { a: 2, c: 0 };
+    function adjHol(k, d) { HOLPAX[k] = Math.max(k === 'a' ? 1 : 0, HOLPAX[k] + d); document.getElementById('hol' + k).textContent = HOLPAX[k]; document.getElementById('vholpax').textContent = `${HOLPAX.a + HOLPAX.c} Adult${HOLPAX.a > 1 ? 's' : ''}` }
+
+    let JPAX = 4;
+    function adjJ(d) { JPAX = Math.max(1, Math.min(19, JPAX + d)); document.getElementById('jpax').textContent = JPAX; document.getElementById('vjpax').textContent = JPAX + ' Pax' }
+    function selAC(btn, n) { btn.closest('.cls-grid').querySelectorAll('.cls-btn').forEach(b => b.classList.remove('sel')); btn.classList.add('sel'); document.getElementById('sjacc').textContent = n }
+
+    function doSearch(svc) { const btn = event.currentTarget; const orig = btn.innerHTML; btn.innerHTML = 'Searching…'; btn.style.opacity = '0.7'; setTimeout(() => { btn.innerHTML = orig; btn.style.opacity = '1' }, 1800) }
+
+    /* ════ PACKAGES DATA ════ */
+    const PKG = [
+      { title: 'Pyramids of Giza', tag: '7 Nights', price: '₹1,85,000', desc: 'Walk in the footsteps of pharaohs across Egypt\'s eternal desert landscape.', img: 'https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=800&fit=crop' },
+      { title: 'Great Wall of China', tag: '8 Nights', price: '₹2,10,000', desc: 'Trek the world\'s greatest ancient fortification across mountain ridges.', img: 'https://images.unsplash.com/flagged/photo-1552553030-837c9c2b0fac?w=800&fit=crop' },
+      { title: 'Machu Picchu', tag: '6 Nights', price: '₹2,45,000', desc: 'Discover the mystical Incan citadel high in the Andes mountains of Peru.', img: 'https://images.unsplash.com/photo-1585329017236-46abbe0f301f?w=800&fit=crop' },
+      { title: 'Eiffel Tower', tag: '5 Nights', price: '₹1,65,000', desc: 'Experience the magic of Paris — art, cuisine, and timeless romance.', img: 'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=800&fit=crop' },
+      { title: 'Burj Khalifa', tag: '4 Nights', price: '₹95,000', desc: 'Dubai\'s glittering skyline from the world\'s tallest tower at 828 metres.', img: 'https://images.unsplash.com/photo-1572364769167-198dcb7b520c?w=800&fit=crop' },
+      { title: 'Taj Mahal', tag: '3 Nights', price: '₹45,000', desc: 'India\'s crown jewel — an immense mausoleum of pristine white marble.', img: 'https://plus.unsplash.com/premium_photo-1697730352959-a77dac39c883?w=800&fit=crop' },
+    ];
+    const pg = document.getElementById('pkg-grid');
+    PKG.forEach((p, i) => {
+      const d = document.createElement('div'); d.className = 'pkg-card' + (i === 0 ? ' active' : '');
+      d.innerHTML = `<img class="pkg-img" src="${p.img}" alt="${p.title}"><div class="pkg-grad"></div><div class="pkg-vert">${p.title}</div><div class="pkg-content"><div class="pkg-tag">${p.tag}</div><div class="pkg-name">${p.title}</div><div class="pkg-desc">${p.desc}</div><div class="pkg-meta"><div><div class="pkg-price">${p.price}</div><div class="pkg-nights">per person</div></div><button class="pkg-btn">Book Now</button></div></div>`;
+      const act = () => { document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active')); d.classList.add('active') };
+      d.addEventListener('mouseenter', act); d.addEventListener('click', act);
+      pg.appendChild(d);
+    });
+
+    /* ════ BENTO GRID ════ */
+    const BENTO = [
+      { title: 'Mountain Retreat', url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&fit=crop', type: 'img' },
+      { title: 'Ocean Waves', url: 'https://cdn.pixabay.com/video/2024/07/24/222837_large.mp4', type: 'vid' },
+      { title: 'Urban Architecture', url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&fit=crop', type: 'img' },
+      { title: 'Desert Sands', url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&fit=crop', type: 'img' },
+      { title: 'Aurora Borealis', url: 'https://cdn.pixabay.com/video/2024/02/25/201889-916687071_large.mp4', type: 'vid' },
+      { title: 'Arctic Ice', url: 'https://images.unsplash.com/photo-1518182170546-076616fd4dd7?w=600&fit=crop', type: 'img' },
+    ];
+    const bg = document.getElementById('bento-grid');
+    BENTO.forEach((b, i) => {
+      const el = document.createElement('div'); el.className = 'bento-item'; el.style.transitionDelay = `${i * 0.08}s`;
+      if (b.type === 'vid') { el.innerHTML = `<video src="${b.url}" autoplay loop muted playsinline></video><div class="bento-ov"><div class="bento-label">${b.title}</div></div>` }
+      else { el.innerHTML = `<img src="${b.url}" alt="${b.title}" loading="lazy"><div class="bento-ov"><div class="bento-label">${b.title}</div></div>` }
+      bg.appendChild(el);
+    });
+
+    const bObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis') });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.bento-item').forEach(el => bObs.observe(el));
+
+    /* ════ HEADER NAV ════ */
+    document.querySelectorAll('.hnav-item').forEach(b => {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.hnav-item').forEach(x => x.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>
