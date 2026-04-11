@@ -1,0 +1,25 @@
+{
+  "name": "client-new-after-the-scroll-animation-only-video-copy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx serve",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MANOSHRANJAN/TRAVEL-2026--REDESIGNED.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MANOSHRANJAN/TRAVEL-2026--REDESIGNED/issues"
+  },
+  "homepage": "https://github.com/MANOSHRANJAN/TRAVEL-2026--REDESIGNED#readme",
+  "devDependencies": {
+    "vercel": "^50.44.0"
+  }
+}

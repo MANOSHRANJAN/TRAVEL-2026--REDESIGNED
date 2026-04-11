@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlatinumJET — Luxury Travel</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --gold:#D4AF37;--gold2:#C9A84C;--ink:#0D0D0D;--white:#FFFFFF;
+      --off:#F7F5F0;--muted:#6B6560;--border:#E8E4DC;
+      --blue:#1A4FBF;--red:#E03535;--green:#1A9E5F;
+      --sans:'DM Sans',sans-serif;--display:'Syne',sans-serif;--serif:'Instrument Serif',serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--white);color:var(--ink);overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer;font-family:var(--sans)}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-track{background:#f0ede8}
+    ::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:2px}
+
+    /* ═══ HEADER ═══ */
+    #header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 40px;height:64px;
+      background:rgba(255,255,255,0.98);
+      border-bottom:1px solid var(--border);
+      backdrop-filter:blur(20px);
+    }
+    .logo{font-family:var(--display);font-size:1.35rem;font-weight:800;letter-spacing:.05em;color:var(--ink);text-transform:uppercase}
+    .logo span{color:var(--gold)}
+    .logo em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem}
+    .header-nav{display:flex;align-items:center;gap:4px}
+    .hnav-item{position:relative;font-size:.82rem;font-weight:600;letter-spacing:.02em;color:var(--muted);padding:8px 14px;border-radius:8px;transition:color .2s,background .2s;white-space:nowrap;border:none;background:none}
+    .hnav-item:hover,.hnav-item.active{color:var(--ink);background:#f5f3ee}
+    .hnav-dot{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .2s}
+    .hnav-item.active .hnav-dot{opacity:1}
+    .header-right{display:flex;align-items:center;gap:10px}
+    .btn-login{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 22px;border-radius:8px;border:1.5px solid var(--border);color:var(--ink);background:var(--white);transition:all .2s}
+    .btn-login:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .btn-signup{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 22px;border-radius:8px;border:none;color:#000;background:var(--gold);transition:all .2s}
+    .btn-signup:hover{background:#c9a020}
+
+    /* ═══ HERO ═══ */
+    #hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:80px 24px 0;
+      /* KEY FIX: no overflow:hidden so popups aren't clipped */
+    }
+    /* Video is clipped inside its own wrapper */
+    .hero-video-wrap{
+      position:absolute;inset:0;overflow:hidden;z-index:0;
+    }
+    .hero-video{width:100%;height:100%;object-fit:cover}
+    .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.7) 100%)}
+    .hero-body{position:relative;z-index:2;text-align:center;width:100%;max-width:860px;margin-bottom:40px}
+    .hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:40px;padding:6px 16px 6px 6px;margin-bottom:28px;animation:fadeUp .8s .2s both}
+    .hero-pill-dot{width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+    .hero-pill-dot svg{width:12px;height:12px;color:#000}
+    .hero-pill span{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+    .hero-h1{font-family:var(--display);font-size:clamp(3.2rem,7vw,6rem);font-weight:800;color:#fff;line-height:1;letter-spacing:-.03em;animation:fadeUp 1s .4s both}
+    .hero-h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+    .hero-sub{font-size:1.05rem;font-weight:400;color:rgba(255,255,255,.8);margin:20px auto 0;max-width:440px;line-height:1.65;animation:fadeUp .8s .7s both}
+
+    /* ═══ SEARCH WIDGET ═══ */
+    .search-widget{
+      position:relative;z-index:500;
+      width:100%;max-width:1020px;
+      background:#fff;border-radius:20px;
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+      overflow:visible; /* popups must escape */
+      animation:fadeUp .8s .9s both;
+      margin-bottom:-40px;
+    }
+    .sw-tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;padding:0 4px}
+    .sw-tabs::-webkit-scrollbar{display:none}
+    .sw-tab{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 20px 12px;border:none;background:none;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:all .2s;text-transform:uppercase}
+    .sw-tab svg{opacity:.4;transition:opacity .2s}
+    .sw-tab:hover{color:var(--ink)}
+    .sw-tab:hover svg{opacity:.7}
+    .sw-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+    .sw-tab.active svg{opacity:1;color:var(--blue)}
+    .sw-tab-vip{position:relative}
+    .sw-tab-vip::after{content:'VIP';position:absolute;top:8px;right:4px;font-size:.45rem;font-weight:800;background:var(--gold);color:#000;padding:2px 5px;border-radius:4px;letter-spacing:.05em}
+    .sw-body{padding:20px}
+    .sw-trip-tabs{display:flex;gap:4px;margin-bottom:16px}
+    .sw-ttab{font-size:.8rem;font-weight:600;color:var(--muted);padding:6px 14px;border-radius:6px;border:none;background:none;transition:all .2s}
+    .sw-ttab:hover{background:#f0ede8;color:var(--ink)}
+    .sw-ttab.active{background:#EBF0FF;color:var(--blue)}
+    .sw-fields{display:flex;align-items:stretch;background:var(--off);border-radius:12px;border:1.5px solid var(--border);overflow:visible;position:relative}
+    .sw-field{flex:1;min-width:0;padding:12px 16px;cursor:pointer;border-right:1.5px solid var(--border);position:relative;transition:background .15s}
+    .sw-field:first-child{border-radius:10px 0 0 10px}
+    .sw-field:last-child{border-right:none;border-radius:0 10px 10px 0}
+    .sw-field:hover{background:#F0EDE6}
+    .sw-field-label{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+    .sw-field-val{font-size:1.1rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+    .sw-field-val.ph{color:#aaa;font-weight:500}
+    .sw-field-sub{font-size:.7rem;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sw-swap{width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin:0 -18px;z-index:10;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:all .2s}
+    .sw-swap:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(180deg)}
+    .sw-search-row{display:flex;gap:12px;margin-top:14px;align-items:center}
+    .sw-search-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 28px;font-family:var(--display);font-size:.95rem;font-weight:700;letter-spacing:.02em;transition:all .2s}
+    .sw-search-btn:hover{background:#1340a8;transform:translateY(-1px);box-shadow:0 8px 20px rgba(26,79,191,.35)}
+    .sw-search-btn:active{transform:translateY(0)}
+    .sw-search-btn.gold{background:var(--gold);color:#000}
+    .sw-search-btn.gold:hover{background:#c9a020;box-shadow:0 8px 20px rgba(212,175,55,.4)}
+
+    /* ═══ POPUP — fully fixed ═══ */
+    .sw-popup{
+      display:none;
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      z-index:9999; /* above everything */
+      background:#fff;
+      border:1.5px solid var(--border);
+      border-radius:16px;
+      box-shadow:0 24px 64px rgba(0,0,0,.18),0 4px 16px rgba(0,0,0,.08);
+      padding:16px;
+      min-width:280px;
+      animation:popIn .22s cubic-bezier(.34,1.56,.64,1);
+    }
+    .sw-popup.open{display:block}
+    .sw-popup.right{left:auto;right:0}
+    @keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+    /* Location search input inside popup */
+    .pop-search{
+      width:100%;padding:9px 12px;
+      border:1.5px solid var(--border);
+      border-radius:10px;
+      font-family:var(--sans);font-size:.85rem;
+      color:var(--ink);background:var(--off);
+      outline:none;margin-bottom:12px;
+      transition:border-color .2s;
+    }
+    .pop-search:focus{border-color:var(--blue);background:#fff}
+    .pop-search::placeholder{color:#bbb}
+
+    .pop-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+    .pop-list{display:flex;flex-direction:column;gap:2px;max-height:220px;overflow-y:auto}
+    .pop-list::-webkit-scrollbar{width:3px}
+    .pop-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .pop-item{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.85rem;transition:background .15s;display:flex;align-items:center;gap:10px}
+    .pop-item:hover{background:var(--off)}
+    .pop-item.hidden{display:none}
+    .pop-item-icon{width:30px;height:30px;border-radius:8px;background:var(--off);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
+    .pop-item-body{min-width:0}
+    .pop-item-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pop-item span{display:block;font-size:.7rem;font-weight:400;color:var(--muted);margin-top:1px}
+    .pop-empty{font-size:.82rem;color:var(--muted);padding:8px 12px;display:none}
+
+    /* Passenger counters */
+    .cnt-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+    .cnt-row:last-of-type{border-bottom:none}
+    .cnt-label{font-weight:600;font-size:.85rem}
+    .cnt-sub{font-size:.7rem;color:var(--muted);margin-top:1px}
+    .cnt-ctrl{display:flex;align-items:center;gap:10px}
+    .cnt-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);background:#fff;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .15s}
+    .cnt-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .cnt-val{font-weight:700;min-width:16px;text-align:center;font-size:.9rem}
+    .done-btn{width:100%;margin-top:12px;padding:11px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-family:var(--sans);font-weight:700;font-size:.85rem;transition:background .2s}
+    .done-btn:hover{background:#1340a8}
+
+    /* Calendar */
+    .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .cal-title{font-weight:700;font-size:.9rem}
+    .cal-nav-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;transition:all .15s}
+    .cal-nav-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+    .cal-wday{text-align:center;font-size:.6rem;font-weight:700;color:var(--muted);padding:3px 0 6px}
+    .cal-day{text-align:center;padding:7px 3px;border-radius:8px;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .15s}
+    .cal-day:hover:not(.dis):not(.emp){background:#EBF0FF;color:var(--blue)}
+    .cal-day.today{background:var(--off);font-weight:700}
+    .cal-day.sel{background:var(--blue)!important;color:#fff!important;font-weight:700}
+    .cal-day.dis{color:#ccc;pointer-events:none}
+    .cal-day.emp{pointer-events:none}
+    .cls-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+    .cls-btn{padding:9px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-family:var(--sans);font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s;text-align:center}
+    .cls-btn:hover{border-color:var(--blue);color:var(--blue)}
+    .cls-btn.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+    /* ═══ TRUST BAR ═══ */
+    .trust-bar{background:var(--off);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:center;gap:40px}
+    .trust-item{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--muted)}
+    .trust-item svg{color:var(--gold);flex-shrink:0}
+    .trust-sep{width:1px;height:20px;background:var(--border)}
+
+    /* ═══ SECTION ═══ */
+    .section{padding:64px 40px;max-width:1200px;margin:0 auto}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+    .section-label{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+    .section-title{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;color:var(--ink);letter-spacing:-.02em}
+    .section-link{font-size:.82rem;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:4px;white-space:nowrap}
+    .section-link:hover{text-decoration:underline}
+
+    /* ═══ OFFERS ═══ */
+    .offers-strip{background:linear-gradient(135deg,#0D1B4B 0%,#1A2E6B 50%,#162554 100%);padding:0}
+    .offers-inner{max-width:1200px;margin:0 auto;padding:32px 40px}
+    .offers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .offer-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+    .offer-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;background:linear-gradient(135deg,rgba(212,175,55,.15),transparent)}
+    .offer-card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.4)}
+    .offer-card:hover::before{opacity:1}
+    .offer-badge{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:#000;padding:3px 8px;border-radius:4px;margin-bottom:12px}
+    .offer-title{font-family:var(--display);font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px}
+    .offer-desc{font-size:.75rem;color:rgba(255,255,255,.6);line-height:1.45}
+    .offer-price{margin-top:14px;font-family:var(--display);font-size:1.4rem;font-weight:800;color:var(--gold)}
+    .offer-price span{font-family:var(--sans);font-size:.75rem;font-weight:400;color:rgba(255,255,255,.5)}
+    .offer-old{font-size:.78rem;text-decoration:line-through;color:rgba(255,255,255,.35);margin-top:2px}
+
+    /* ═══ DESTINATIONS ═══ */
+    .dest-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .dest-card{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:#e8e4dc;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+    .dest-card:hover{transform:scale(1.03)}
+    .dest-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .dest-card:hover img{transform:scale(1.08)}
+    .dest-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 55%)}
+    .dest-info{position:absolute;bottom:0;left:0;right:0;padding:16px}
+    .dest-city{font-family:var(--display);font-size:1rem;font-weight:700;color:#fff}
+    .dest-from{font-size:.72rem;color:rgba(255,255,255,.75);margin-top:2px}
+    .dest-from strong{color:var(--gold)}
+
+    /* ═══ PACKAGES ═══ */
+    .pkg-grid{display:flex;gap:12px;height:420px}
+    .pkg-card{position:relative;flex:1;border-radius:16px;overflow:hidden;cursor:pointer;transition:flex .5s cubic-bezier(.34,1.56,.64,1);min-width:0;background:#111}
+    .pkg-card.active{flex:4.5}
+    .pkg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s,transform .4s}
+    .pkg-card:not(.active) .pkg-img{filter:grayscale(80%) brightness(.7);transform:scale(1.05)}
+    .pkg-card.active .pkg-img{filter:none;transform:scale(1)}
+    .pkg-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+    .pkg-vert{position:absolute;bottom:20px;left:16px;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:opacity .3s}
+    .pkg-card.active .pkg-vert{opacity:0}
+    .pkg-content{position:absolute;bottom:0;left:0;right:0;padding:20px}
+    .pkg-tag{display:inline-block;background:var(--gold);color:#000;font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:all .3s .1s}
+    .pkg-card.active .pkg-tag{opacity:1;transform:translateY(0)}
+    .pkg-name{font-family:var(--display);font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px;opacity:0;transform:translateY(10px);transition:all .3s .15s}
+    .pkg-card.active .pkg-name{opacity:1;transform:translateY(0)}
+    .pkg-desc{font-size:.82rem;color:rgba(255,255,255,.75);line-height:1.5;opacity:0;transform:translateY(10px);transition:all .3s .2s;max-width:320px}
+    .pkg-card.active .pkg-desc{opacity:1;transform:translateY(0)}
+    .pkg-meta{display:flex;align-items:center;gap:16px;margin-top:14px;opacity:0;transform:translateY(10px);transition:all .3s .25s}
+    .pkg-card.active .pkg-meta{opacity:1;transform:translateY(0)}
+    .pkg-price{font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--gold)}
+    .pkg-nights{font-size:.75rem;color:rgba(255,255,255,.6)}
+    .pkg-btn{margin-left:auto;padding:10px 20px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-size:.78rem;font-weight:700;transition:all .2s}
+    .pkg-btn:hover{background:#fff;color:#000}
+
+    /* ═══ BENTO ═══ */
+    .bento-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:12px}
+    .bento-item{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;background:#e0dbd4;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s,box-shadow .3s}
+    .bento-item.vis{opacity:1;transform:translateY(0)}
+    .bento-item:nth-child(1){grid-column:span 1;grid-row:span 2}
+    .bento-item:nth-child(2){grid-column:span 2;grid-row:span 1}
+    .bento-item:nth-child(3){grid-column:span 1;grid-row:span 1}
+    .bento-item:nth-child(4){grid-column:span 1;grid-row:span 1}
+    .bento-item:nth-child(5){grid-column:span 2;grid-row:span 1}
+    .bento-item:nth-child(6){grid-column:span 1;grid-row:span 1}
+    .bento-item img,.bento-item video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .bento-item:hover img,.bento-item:hover video{transform:scale(1.06)}
+    .bento-ov{position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:flex-end;padding:14px;transition:background .3s}
+    .bento-item:hover .bento-ov{background:rgba(0,0,0,.42)}
+    .bento-label{font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;opacity:0;transform:translateY(6px);transition:all .25s}
+    .bento-item:hover .bento-label{opacity:1;transform:translateY(0)}
+    .bento-item:hover{box-shadow:0 12px 40px rgba(0,0,0,.2)}
+
+    /* ═══ WHY US ═══ */
+    .why-section{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+    .why-card{text-align:center;padding:32px 16px}
+    .why-icon{width:56px;height:56px;border-radius:16px;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+    .why-title{font-family:var(--display);font-size:1rem;font-weight:700;margin-bottom:6px}
+    .why-desc{font-size:.8rem;color:var(--muted);line-height:1.55}
+
+    /* ═══ FOOTER ═══ */
+    footer{background:var(--ink);color:rgba(255,255,255,.7);padding:48px 40px 28px}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto 36px}
+    .footer-brand .logo{color:#fff;margin-bottom:12px;display:block}
+    .footer-brand .logo span{color:var(--gold)}
+    .footer-brand p{font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.5);max-width:220px}
+    .footer-col h4{font-family:var(--display);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px}
+    .footer-col a{display:block;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:8px;transition:color .2s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center}
+    .footer-copy{font-size:.75rem;color:rgba(255,255,255,.35)}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .sw-panel{display:none}
+    .sw-panel.active{display:block}
+
+    /* ══ PAGES SYSTEM ══ */
+    #home-page{transition:opacity .35s}
+    #home-page.fading{opacity:0;pointer-events:none}
+    #results-page,#review-page{display:none;background:#f4f2ee;min-height:100vh}
+    #results-page.show,#review-page.show{display:block}
+
+    /* ══ SEARCH OVERLAY ══ */
+    #sch-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(13,13,13,.88);backdrop-filter:blur(8px);flex-direction:column;align-items:center;justify-content:center;gap:20px}
+    #sch-overlay.show{display:flex}
+    .sch-spin{width:56px;height:56px;border-radius:50%;border:3px solid rgba(212,175,55,.2);border-top-color:#D4AF37;animation:sch-spin .85s linear infinite}
+    @keyframes sch-spin{to{transform:rotate(360deg)}}
+    .sch-msg{font-family:var(--display);font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:.02em}
+    .sch-sub{font-size:.82rem;color:rgba(255,255,255,.55)}
+
+    /* ══ RESULTS HEADER ══ */
+    #res-hdr{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;gap:16px}
+    .res-logo{font-family:var(--display);font-size:1.2rem;font-weight:800;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+    .res-logo span{color:var(--gold)}
+    .res-bar{flex:1;display:flex;align-items:center;background:var(--off);border:1.5px solid var(--border);border-radius:10px;height:40px;overflow:hidden}
+    .rchip{padding:0 12px;font-size:.78rem;font-weight:600;color:var(--ink);border-right:1px solid var(--border);height:100%;display:flex;align-items:center;white-space:nowrap;cursor:pointer;flex-shrink:0}
+    .rchip:hover{background:#ede9e0}
+    .rchip.muted{color:var(--muted);font-weight:400}
+    .rchip-arr{padding:0 8px;color:var(--muted);font-size:.85rem;display:flex;align-items:center;flex-shrink:0}
+    .res-mod{margin-left:auto;background:var(--blue);color:#fff;border:none;height:100%;padding:0 16px;font-family:var(--sans);font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background .2s}
+    .res-mod:hover{background:#1340a8}
+    .res-help{font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+    /* ══ RESULTS LAYOUT ══ */
+    .res-wrap{display:flex;max-width:1300px;margin:0 auto;padding:20px}
+    .res-sb{width:238px;flex-shrink:0;margin-right:18px}
+    .res-col{flex:1;min-width:0}
+    .sb-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px 16px;margin-bottom:10px}
+    .sb-ttl{font-family:var(--display);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    .sb-row{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+    .sb-row input{width:14px;height:14px;accent-color:var(--blue);flex-shrink:0}
+    .sb-row label{font-size:.8rem;cursor:pointer;flex:1}
+    .sb-cnt{font-size:.72rem;color:var(--muted)}
+    .sb-tgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+    .sb-tbtn{padding:7px 3px;border-radius:7px;border:1.5px solid var(--border);text-align:center;font-size:.65rem;font-weight:600;color:var(--muted);cursor:pointer;background:#fff;transition:all .15s}
+    .sb-tbtn:hover,.sb-tbtn.on{border-color:var(--blue);background:#EBF0FF;color:var(--blue)}
+    .sb-pr-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:5px}
+    .sb-al-row{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}
+    .sb-al-badge{width:22px;height:22px;border-radius:5px;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sb-al-nm{font-size:.78rem;flex:1}
+    .sb-al-pr{font-size:.7rem;color:var(--muted)}
+
+    /* ══ DATE STRIP ══ */
+    .ds-wrap{background:#fff;border-radius:12px;border:1px solid var(--border);padding:0 4px;margin-bottom:10px;display:flex;align-items:stretch}
+    .ds-arrow{width:30px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--muted);cursor:pointer;flex-shrink:0}
+    .ds-arrow:hover{color:var(--blue)}
+    .ds-inner{display:flex;flex:1;overflow:hidden}
+    .ds-cell{flex:1;text-align:center;padding:11px 3px;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s;min-width:0}
+    .ds-cell:hover{background:var(--off)}
+    .ds-cell.on{border-bottom-color:var(--blue);background:#F0F4FF}
+    .ds-dn{font-size:.62rem;color:var(--muted)}
+    .ds-cell.on .ds-dn{color:var(--blue)}
+    .ds-pr{font-size:.78rem;font-weight:700;color:var(--ink);margin-top:2px}
+    .ds-cell.on .ds-pr{color:var(--blue)}
+
+    /* ══ PROMOS ══ */
+    .promos-row{display:flex;gap:7px;margin-bottom:10px}
+    .promo-pill{flex:1;background:#fff8e6;border:1px solid #f0d890;border-radius:8px;padding:7px 10px;font-size:.7rem;color:#7a5c00;display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+    .promo-pill-icon{width:15px;height:15px;background:var(--gold);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:800;color:#000;flex-shrink:0}
+    .promo-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* ══ SORT BAR ══ */
+    .sort-bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+    .stab{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:all .2s;flex:1;max-width:190px}
+    .stab.on{border-color:var(--blue);background:#EBF0FF}
+    .stab-ico{width:22px;height:22px;border-radius:50%;background:var(--off);display:flex;align-items:center;justify-content:center;font-size:.68rem;flex-shrink:0}
+    .stab.on .stab-ico{background:var(--blue);color:#fff}
+    .stab-lbl{font-size:.73rem;font-weight:700;color:var(--ink)}
+    .stab-sub{font-size:.65rem;color:var(--muted)}
+    .sort-opt-btn{margin-left:auto;padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+    .sort-opt-btn:hover{border-color:var(--blue);color:var(--blue)}
+    .route-lbl{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:8px}
+    .route-lbl strong{color:var(--ink)}
+
+    /* ══ FLIGHT CARD ══ */
+    .fl-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px 18px;margin-bottom:7px;display:flex;align-items:center;gap:14px;transition:box-shadow .2s,border-color .2s}
+    .fl-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);border-color:#ccc}
+    @keyframes flIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .fl-card{animation:flIn .3s ease both}
+    .fl-logo{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .fl-logo.ix{background:#fff2f0;border:1px solid #ffd5d0}
+    .fl-logo.s6e{background:#EEF4FF;border:1px solid #c5d4f7}
+    .fl-logo.qp{background:#fff9e6;border:1px solid #f0e0a0}
+    .fl-name-col{width:88px;flex-shrink:0}
+    .fl-name{font-size:.8rem;font-weight:700;color:var(--ink)}
+    .fl-sub{font-size:.65rem;color:var(--muted);margin-top:2px}
+    .fl-mid{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+    .fl-t{text-align:center}
+    .fl-time{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+    .fl-iata{font-size:.65rem;color:var(--muted);margin-top:1px}
+    .fl-dur{flex:1;text-align:center}
+    .fl-bar{display:flex;align-items:center;gap:3px;justify-content:center}
+    .fl-dot{width:5px;height:5px;border-radius:50%;background:var(--border);flex-shrink:0}
+    .fl-ln{flex:1;height:1px;background:var(--border);position:relative}
+    .fl-stop-pip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:#f0a020;border:1.5px solid #fff}
+    .fl-dur-txt{font-size:.75rem;font-weight:700;text-align:center;margin-top:3px}
+    .fl-stops-txt{font-size:.62rem;text-align:center;margin-top:1px}
+    .fl-price-col{text-align:right;flex-shrink:0;min-width:90px}
+    .fl-price{font-size:1.1rem;font-weight:800}
+    .fl-offer{font-size:.67rem;color:var(--green);font-weight:600;margin-top:2px}
+    .fl-book{background:var(--blue);color:#fff;border:none;border-radius:9px;padding:10px 18px;font-family:var(--sans);font-size:.8rem;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap;transition:all .2s}
+    .fl-book:hover{background:#1340a8;transform:translateY(-1px);box-shadow:0 5px 14px rgba(26,79,191,.3)}
+
+    /* ══ REVIEW PAGE ══ */
+    .rv-hdr{background:#fff;border-bottom:1px solid var(--border);padding:0 36px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .rv-logo{font-family:var(--display);font-size:1.1rem;font-weight:800;letter-spacing:.05em;cursor:pointer}
+    .rv-logo span{color:var(--gold)}
+    .rv-steps{display:flex;align-items:center;gap:6px;position:absolute;left:50%;transform:translateX(-50%)}
+    .rv-step{display:flex;align-items:center;gap:5px;font-size:.76rem;font-weight:600}
+    .rv-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;color:var(--muted)}
+    .rv-step.done .rv-dot{border-color:var(--blue);background:var(--blue);color:#fff}
+    .rv-step.active .rv-dot{border-color:var(--blue);background:var(--blue);color:#fff}
+    .rv-step-line{width:44px;height:1px;background:var(--border)}
+    .rv-step-line.done{background:var(--blue)}
+    .rv-step-txt{color:var(--muted)}
+    .rv-step.done .rv-step-txt,.rv-step.active .rv-step-txt{color:var(--blue)}
+    .rv-body{max-width:1080px;margin:0 auto;padding:24px 20px;display:flex;gap:20px;align-items:flex-start}
+    .rv-main{flex:1;min-width:0}
+    .rv-aside{width:310px;flex-shrink:0;position:sticky;top:72px}
+    .rv-card{background:#fff;border-radius:13px;border:1px solid var(--border);padding:18px 22px;margin-bottom:14px}
+    .rv-ttl{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-bottom:16px}
+    .dep-lbl{font-size:.75rem;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+    .rv-route-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .rv-route-big{font-family:var(--display);font-size:1.15rem;font-weight:800}
+    .rv-badge{font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:6px;background:#fff8e0;color:#8a6000;border:1px solid #f0d870}
+    .rv-seg{position:relative;padding-left:18px;padding-bottom:18px}
+    .rv-seg::before{content:'';position:absolute;left:4px;top:18px;bottom:0;width:1px;background:var(--border)}
+    .rv-seg:last-child::before{display:none}
+    .rv-seg-dot{position:absolute;left:-1px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+    .rv-seg-al{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+    .rv-seg-logo{width:26px;height:26px;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .rv-seg-nm{font-size:.8rem;font-weight:700}
+    .rv-seg-sub{font-size:.68rem;color:var(--muted)}
+    .rv-seg-times{display:flex;align-items:flex-start;gap:10px}
+    .rv-t{font-size:.95rem;font-weight:700}
+    .rv-ap{font-size:.68rem;color:var(--muted);margin-top:2px;line-height:1.3}
+    .rv-seg-arrow{display:flex;flex-direction:column;align-items:center;flex:1;padding-top:3px}
+    .rv-seg-dur{font-size:.67rem;color:var(--muted);margin-bottom:3px}
+    .rv-seg-line{width:100%;height:1px;background:var(--border)}
+    .layover-pip{background:#FFF9E6;border:1px solid #f0d870;border-radius:8px;padding:9px 12px;text-align:center;margin:7px 0 14px;font-size:.76rem;font-weight:600;color:#7a5c00}
+    .layover-pip small{display:block;font-size:.66rem;font-weight:400;color:#8a6e20;margin-top:1px}
+    .fare-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.83rem}
+    .fare-row:last-of-type{border:none}
+    .fare-total{display:flex;justify-content:space-between;padding-top:10px;font-weight:800;font-size:.98rem}
+    .rwd-box{background:#F0F4FF;border:1px solid #c5d4f7;border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:7px;font-size:.75rem;color:#1a3fa0;font-weight:600;margin-top:10px}
+    .rwd-ico{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:800;flex-shrink:0}
+    .rv-continue{width:100%;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:13px;font-family:var(--display);font-size:.92rem;font-weight:700;cursor:pointer;margin-top:12px;transition:background .2s}
+    .rv-continue:hover{background:#1340a8}
+    .coupon-box{background:#fff;border-radius:13px;border:1px solid var(--border);padding:14px 18px;margin-top:14px}
+    .coup-inp-row{display:flex;gap:7px;margin-bottom:10px}
+    .coup-inp{flex:1;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:.8rem;outline:none}
+    .coup-inp:focus{border-color:var(--blue)}
+    .coup-go{padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--muted);cursor:pointer;background:#fff;transition:all .2s}
+    .coup-go:hover{border-color:var(--blue);color:var(--blue)}
+    .coup-item{padding:9px 11px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:7px}
+    .coup-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+    .coup-tag{font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:4px;border:1.5px solid var(--border);background:var(--off);letter-spacing:.04em}
+    .coup-lnk{font-size:.75rem;font-weight:700;color:var(--blue);cursor:pointer}
+    .coup-desc{font-size:.7rem;color:var(--muted);line-height:1.4}
+    .coup-save{font-size:.7rem;color:var(--green);font-weight:700}
+    .view-all-lnk{text-align:center;font-size:.78rem;font-weight:700;color:var(--blue);cursor:pointer;padding-top:8px;border-top:1px solid var(--border);margin-top:7px}
+    .ins-box{background:#fff;border-radius:13px;border:1px solid var(--border);padding:18px 22px;margin-bottom:14px}
+    .ins-opt-row{display:flex;gap:10px;margin-bottom:12px}
+    .ins-opt{flex:1;padding:10px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;font-size:.8rem;font-weight:600}
+    .ins-opt.on{border-color:var(--blue);background:#EBF0FF}
+    .ins-opt input[type=radio]{accent-color:var(--blue);width:13px;height:13px;flex-shrink:0}
+    .ins-rec-tag{font-size:.58rem;font-weight:700;background:var(--green);color:#fff;padding:2px 6px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+    .ins-bens{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+    .ins-ben-chip{background:var(--off);border-radius:6px;padding:4px 8px;font-size:.68rem;color:var(--muted)}
+    .zero-box{background:#fff;border-radius:13px;border:1px solid var(--border);padding:18px 22px;margin-bottom:14px}
+    .zero-ico{width:34px;height:34px;border-radius:50%;background:#E6FFF2;border:2px solid #9adfc0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:var(--green);flex-shrink:0}
+    .back-lnk{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;padding:5px 0;margin-bottom:10px;transition:color .2s}
+    .back-lnk:hover{color:var(--blue)}
+    .acc-hdr{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:3px 0}
+    .acc-body{display:none;margin-top:9px;font-size:.76rem;color:var(--muted);line-height:1.6}
+
+  </style>
+</head>
+
+<body><body>
+
+<!-- SEARCH OVERLAY -->
+<div id="sch-overlay">
+  <div class="sch-spin"></div>
+  <div class="sch-msg" id="sch-msg">Searching Flights…</div>
+  <div class="sch-sub" id="sch-sub">Finding the best deals…</div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home-page">
+
+
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <a href="#" class="logo">Platinum<span>JET</span></a>
+  <nav class="header-nav">
+    <button class="hnav-item active">Flights<span class="hnav-dot"></span></button>
+    <button class="hnav-item">Hotels</button>
+    <button class="hnav-item">Trains</button>
+    <button class="hnav-item">Buses</button>
+    <button class="hnav-item">Holidays</button>
+    <button class="hnav-item">Cruise</button>
+    <button class="hnav-item" style="color:var(--gold)">✦ Private Jet</button>
+  </nav>
+  <div class="header-right">
+    <button class="btn-login">Sign In</button>
+    <button class="btn-signup">Get Started</button>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay loop muted playsinline>
+      <source src="public/video/herovideo1.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-pill">
+      <div class="hero-pill-dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+        </svg>
+      </div>
+      <span>1.2 Crore+ Happy Travellers</span>
+    </div>
+    <h1 class="hero-h1">Travel<br><em>Reimagined</em></h1>
+    <p class="hero-sub">Curated luxury for those who demand more than a destination — they demand a story.</p>
+  </div>
+
+  <!-- SEARCH WIDGET -->
+  <div class="search-widget">
+    <div class="sw-tabs">
+      <button class="sw-tab active" onclick="swTab('flights',this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
+        </svg>Flights
+      </button>
+      <button class="sw-tab" onclick="swTab('hotels',this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>Hotels
+      </button>
+      <button class="sw-tab" onclick="swTab('trains',this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="4" y="3" width="16" height="16" rx="2"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/><path d="M8 10h8"/>
+        </svg>Trains
+      </button>
+      <button class="sw-tab" onclick="swTab('buses',this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="4" width="20" height="14" rx="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><line x1="2" y1="8" x2="22" y2="8"/>
+        </svg>Buses
+      </button>
+      <button class="sw-tab" onclick="swTab('holidays',this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>
+        </svg>Holidays
+      </button>
+      <button class="sw-tab sw-tab-vip" onclick="swTab('jet',this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>Private Jet
+      </button>
+    </div>
+
+    <!-- ══ FLIGHTS ══ -->
+    <div class="sw-body sw-panel active" id="panel-flights">
+      <div class="sw-trip-tabs">
+        <button class="sw-ttab active" onclick="tripTab(this,'flights','ow')">One Way</button>
+        <button class="sw-ttab" onclick="tripTab(this,'flights','rt')">Round Trip</button>
+        <button class="sw-ttab" onclick="tripTab(this,'flights','mc')">Multi City</button>
+      </div>
+      <div class="sw-fields">
+        <div class="sw-field" onclick="openPop(event,'pop-ff')">
+          <div class="sw-field-label">From</div>
+          <div class="sw-field-val" id="vff">Delhi, DEL</div>
+          <div class="sw-field-sub" id="sff">Indira Gandhi International</div>
+          <div class="sw-popup" id="pop-ff">
+            <input class="pop-search" placeholder="Search city or airport…" oninput="filterPop(this,'pop-ff')" onclick="event.stopPropagation()">
+            <div class="pop-title">Popular Origins</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="delhi del india" onclick="pick('ff','Delhi, DEL','Indira Gandhi International','pop-ff')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Delhi, DEL</div><span>Indira Gandhi International</span></div></div>
+              <div class="pop-item" data-search="mumbai bom bombay" onclick="pick('ff','Mumbai, BOM','Chhatrapati Shivaji Intl','pop-ff')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Mumbai, BOM</div><span>Chhatrapati Shivaji International</span></div></div>
+              <div class="pop-item" data-search="bangalore blr bengaluru" onclick="pick('ff','Bangalore, BLR','Kempegowda International','pop-ff')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Bangalore, BLR</div><span>Kempegowda International</span></div></div>
+              <div class="pop-item" data-search="hyderabad hyd" onclick="pick('ff','Hyderabad, HYD','Rajiv Gandhi International','pop-ff')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Hyderabad, HYD</div><span>Rajiv Gandhi International</span></div></div>
+              <div class="pop-item" data-search="chennai maa madras" onclick="pick('ff','Chennai, MAA','Chennai International','pop-ff')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Chennai, MAA</div><span>Chennai International Airport</span></div></div>
+              <div class="pop-item" data-search="kolkata ccu calcutta" onclick="pick('ff','Kolkata, CCU','Netaji Subhash Chandra Bose','pop-ff')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Kolkata, CCU</div><span>Netaji Subhash Chandra Bose Intl</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <button class="sw-swap" onclick="swapF()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+        </button>
+        <div class="sw-field" onclick="openPop(event,'pop-ft')">
+          <div class="sw-field-label">To</div>
+          <div class="sw-field-val ph" id="vft">Where to?</div>
+          <div class="sw-field-sub" id="sft">City or airport</div>
+          <div class="sw-popup" id="pop-ft">
+            <input class="pop-search" placeholder="Search city or airport…" oninput="filterPop(this,'pop-ft')" onclick="event.stopPropagation()">
+            <div class="pop-title">Popular Destinations</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="dubai dxb uae" onclick="pick('ft','Dubai, DXB','Dubai International','pop-ft')"><div class="pop-item-icon">🌟</div><div class="pop-item-body"><div class="pop-item-name">Dubai, DXB</div><span>Dubai International Airport</span></div></div>
+              <div class="pop-item" data-search="paris cdg france" onclick="pick('ft','Paris, CDG','Charles de Gaulle','pop-ft')"><div class="pop-item-icon">🗼</div><div class="pop-item-body"><div class="pop-item-name">Paris, CDG</div><span>Charles de Gaulle Airport</span></div></div>
+              <div class="pop-item" data-search="maldives mle" onclick="pick('ft','Maldives, MLE','Velana International','pop-ft')"><div class="pop-item-icon">🏝️</div><div class="pop-item-body"><div class="pop-item-name">Maldives, MLE</div><span>Velana International Airport</span></div></div>
+              <div class="pop-item" data-search="singapore sin changi" onclick="pick('ft','Singapore, SIN','Changi Airport','pop-ft')"><div class="pop-item-icon">🦁</div><div class="pop-item-body"><div class="pop-item-name">Singapore, SIN</div><span>Changi Airport</span></div></div>
+              <div class="pop-item" data-search="london lhr heathrow uk" onclick="pick('ft','London, LHR','Heathrow Airport','pop-ft')"><div class="pop-item-icon">🎡</div><div class="pop-item-body"><div class="pop-item-name">London, LHR</div><span>Heathrow Airport</span></div></div>
+              <div class="pop-item" data-search="new york jfk usa america" onclick="pick('ft','New York, JFK','John F. Kennedy Intl','pop-ft')"><div class="pop-item-icon">🗽</div><div class="pop-item-body"><div class="pop-item-name">New York, JFK</div><span>John F. Kennedy International</span></div></div>
+              <div class="pop-item" data-search="tokyo nrt japan" onclick="pick('ft','Tokyo, NRT','Narita International','pop-ft')"><div class="pop-item-icon">🗾</div><div class="pop-item-body"><div class="pop-item-name">Tokyo, NRT</div><span>Narita International Airport</span></div></div>
+              <div class="pop-item" data-search="bali dps indonesia" onclick="pick('ft','Bali, DPS','Ngurah Rai International','pop-ft')"><div class="pop-item-icon">🌺</div><div class="pop-item-body"><div class="pop-item-name">Bali, DPS</div><span>Ngurah Rai International Airport</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-fd')">
+          <div class="sw-field-label">Departure</div>
+          <div class="sw-field-val" id="vfd">06 Apr</div>
+          <div class="sw-field-sub" id="sfd">Monday</div>
+          <div class="sw-popup" id="pop-fd" style="min-width:300px"><div id="cal-fd"></div></div>
+        </div>
+        <div class="sw-field" id="field-fret" onclick="openPop(event,'pop-fr')" style="display:none">
+          <div class="sw-field-label">Return</div>
+          <div class="sw-field-val ph" id="vfr">Add date</div>
+          <div class="sw-field-sub" id="sfr">Tap to select</div>
+          <div class="sw-popup" id="pop-fr" style="min-width:300px"><div id="cal-fr"></div></div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-fpax')">
+          <div class="sw-field-label">Travellers & Class</div>
+          <div class="sw-field-val" id="vfpax">1 Traveller</div>
+          <div class="sw-field-sub" id="sfclass">Economy</div>
+          <div class="sw-popup right" id="pop-fpax" style="min-width:270px">
+            <div class="pop-title">Passengers</div>
+            <div class="cnt-row"><div><div class="cnt-label">Adults</div><div class="cnt-sub">12+ yrs</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjP('a',-1)">−</button><span class="cnt-val" id="pax-a">1</span><button class="cnt-btn" onclick="adjP('a',1)">+</button></div></div>
+            <div class="cnt-row"><div><div class="cnt-label">Children</div><div class="cnt-sub">2–11 yrs</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjP('c',-1)">−</button><span class="cnt-val" id="pax-c">0</span><button class="cnt-btn" onclick="adjP('c',1)">+</button></div></div>
+            <div class="cnt-row"><div><div class="cnt-label">Infants</div><div class="cnt-sub">Under 2</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjP('i',-1)">−</button><span class="cnt-val" id="pax-i">0</span><button class="cnt-btn" onclick="adjP('i',1)">+</button></div></div>
+            <div style="margin-top:12px">
+              <div class="pop-title" style="margin-bottom:6px">Cabin Class</div>
+              <div class="cls-grid">
+                <button class="cls-btn sel" onclick="selCls(this,'Economy')">Economy</button>
+                <button class="cls-btn" onclick="selCls(this,'Premium Eco')">Premium Eco</button>
+                <button class="cls-btn" onclick="selCls(this,'Business')">Business</button>
+                <button class="cls-btn" onclick="selCls(this,'First Class')">First Class</button>
+              </div>
+            </div>
+            <button class="done-btn" onclick="closePop('pop-fpax')">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="sw-search-row">
+        <button class="sw-search-btn" onclick="doSearch('flights')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Search Flights
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ HOTELS ══ -->
+    <div class="sw-body sw-panel" id="panel-hotels">
+      <div class="sw-fields">
+        <div class="sw-field" style="flex:2" onclick="openPop(event,'pop-hcity')">
+          <div class="sw-field-label">City, Property or Location</div>
+          <div class="sw-field-val" id="vhcity">Goa</div>
+          <div class="sw-field-sub" id="shcity">India</div>
+          <div class="sw-popup" id="pop-hcity" style="min-width:320px">
+            <input class="pop-search" placeholder="Search destination…" oninput="filterPop(this,'pop-hcity')" onclick="event.stopPropagation()">
+            <div class="pop-title">Popular Destinations</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="goa india beach" onclick="pickH('Goa','India','pop-hcity')"><div class="pop-item-icon">🏖️</div><div class="pop-item-body"><div class="pop-item-name">Goa</div><span>India</span></div></div>
+              <div class="pop-item" data-search="dubai uae" onclick="pickH('Dubai','UAE','pop-hcity')"><div class="pop-item-icon">🌟</div><div class="pop-item-body"><div class="pop-item-name">Dubai</div><span>UAE</span></div></div>
+              <div class="pop-item" data-search="maldives south asia" onclick="pickH('Maldives','South Asia','pop-hcity')"><div class="pop-item-icon">🏝️</div><div class="pop-item-body"><div class="pop-item-name">Maldives</div><span>South Asia</span></div></div>
+              <div class="pop-item" data-search="paris france europe" onclick="pickH('Paris','France','pop-hcity')"><div class="pop-item-icon">🗼</div><div class="pop-item-body"><div class="pop-item-name">Paris</div><span>France</span></div></div>
+              <div class="pop-item" data-search="bali indonesia" onclick="pickH('Bali','Indonesia','pop-hcity')"><div class="pop-item-icon">🌺</div><div class="pop-item-body"><div class="pop-item-name">Bali</div><span>Indonesia</span></div></div>
+              <div class="pop-item" data-search="singapore asia" onclick="pickH('Singapore','Singapore','pop-hcity')"><div class="pop-item-icon">🦁</div><div class="pop-item-body"><div class="pop-item-name">Singapore</div><span>Singapore</span></div></div>
+              <div class="pop-item" data-search="manali himachal india mountains" onclick="pickH('Manali','Himachal Pradesh, India','pop-hcity')"><div class="pop-item-icon">⛰️</div><div class="pop-item-body"><div class="pop-item-name">Manali</div><span>Himachal Pradesh, India</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-hci')">
+          <div class="sw-field-label">Check-In</div>
+          <div class="sw-field-val" id="vhci">06 Apr '26</div>
+          <div class="sw-field-sub" id="shci">Monday</div>
+          <div class="sw-popup" id="pop-hci" style="min-width:300px"><div id="cal-hci"></div></div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-hco')">
+          <div class="sw-field-label">Check-Out</div>
+          <div class="sw-field-val" id="vhco">07 Apr '26</div>
+          <div class="sw-field-sub" id="shco">Tuesday</div>
+          <div class="sw-popup" id="pop-hco" style="min-width:300px"><div id="cal-hco"></div></div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-hguest')">
+          <div class="sw-field-label">Rooms & Guests</div>
+          <div class="sw-field-val" id="vhguest">1 Rm · 2 Adults</div>
+          <div class="sw-field-sub">Standard Room</div>
+          <div class="sw-popup right" id="pop-hguest" style="min-width:250px">
+            <div class="pop-title">Rooms & Guests</div>
+            <div class="cnt-row"><div><div class="cnt-label">Rooms</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjH('r',-1)">−</button><span class="cnt-val" id="hr">1</span><button class="cnt-btn" onclick="adjH('r',1)">+</button></div></div>
+            <div class="cnt-row"><div><div class="cnt-label">Adults</div><div class="cnt-sub">12+ yrs</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjH('a',-1)">−</button><span class="cnt-val" id="ha">2</span><button class="cnt-btn" onclick="adjH('a',1)">+</button></div></div>
+            <div class="cnt-row"><div><div class="cnt-label">Children</div><div class="cnt-sub">0–11 yrs</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjH('c',-1)">−</button><span class="cnt-val" id="hc">0</span><button class="cnt-btn" onclick="adjH('c',1)">+</button></div></div>
+            <button class="done-btn" onclick="closePop('pop-hguest')">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="sw-search-row"><button class="sw-search-btn" onclick="doSearch('hotels')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search Hotels</button></div>
+    </div>
+
+    <!-- ══ TRAINS ══ -->
+    <div class="sw-body sw-panel" id="panel-trains">
+      <div class="sw-fields">
+        <div class="sw-field" onclick="openPop(event,'pop-tf')">
+          <div class="sw-field-label">From Station</div>
+          <div class="sw-field-val" id="vtf">New Delhi</div>
+          <div class="sw-field-sub" id="stf">NDLS</div>
+          <div class="sw-popup" id="pop-tf">
+            <input class="pop-search" placeholder="Search station…" oninput="filterPop(this,'pop-tf')" onclick="event.stopPropagation()">
+            <div class="pop-title">Stations</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="new delhi ndls" onclick="pickT('f','New Delhi','NDLS','pop-tf')"><div class="pop-item-icon">🚂</div><div class="pop-item-body"><div class="pop-item-name">New Delhi</div><span>NDLS</span></div></div>
+              <div class="pop-item" data-search="mumbai central bct" onclick="pickT('f','Mumbai Central','BCT','pop-tf')"><div class="pop-item-icon">🚂</div><div class="pop-item-body"><div class="pop-item-name">Mumbai Central</div><span>BCT</span></div></div>
+              <div class="pop-item" data-search="chennai central mas" onclick="pickT('f','Chennai Central','MAS','pop-tf')"><div class="pop-item-icon">🚂</div><div class="pop-item-body"><div class="pop-item-name">Chennai Central</div><span>MAS</span></div></div>
+              <div class="pop-item" data-search="bangalore bengaluru sbc" onclick="pickT('f','Bangalore City Jn','SBC','pop-tf')"><div class="pop-item-icon">🚂</div><div class="pop-item-body"><div class="pop-item-name">Bangalore City Jn</div><span>SBC</span></div></div>
+              <div class="pop-item" data-search="hyderabad sc nzm" onclick="pickT('f','Hyderabad Deccan','HYD','pop-tf')"><div class="pop-item-icon">🚂</div><div class="pop-item-body"><div class="pop-item-name">Hyderabad Deccan</div><span>HYD</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <button class="sw-swap" onclick="swapT()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        <div class="sw-field" onclick="openPop(event,'pop-tt')">
+          <div class="sw-field-label">To Station</div>
+          <div class="sw-field-val ph" id="vtt">Destination</div>
+          <div class="sw-field-sub" id="stt">Station code</div>
+          <div class="sw-popup" id="pop-tt">
+            <input class="pop-search" placeholder="Search station…" oninput="filterPop(this,'pop-tt')" onclick="event.stopPropagation()">
+            <div class="pop-title">Stations</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="agra cantt agc" onclick="pickT('t','Agra Cantt','AGC','pop-tt')"><div class="pop-item-icon">🚉</div><div class="pop-item-body"><div class="pop-item-name">Agra Cantt</div><span>AGC</span></div></div>
+              <div class="pop-item" data-search="jaipur jp rajasthan" onclick="pickT('t','Jaipur','JP','pop-tt')"><div class="pop-item-icon">🚉</div><div class="pop-item-body"><div class="pop-item-name">Jaipur</div><span>JP</span></div></div>
+              <div class="pop-item" data-search="varanasi bsb junction" onclick="pickT('t','Varanasi Jn','BSB','pop-tt')"><div class="pop-item-icon">🚉</div><div class="pop-item-body"><div class="pop-item-name">Varanasi Junction</div><span>BSB</span></div></div>
+              <div class="pop-item" data-search="goa madgaon mao" onclick="pickT('t','Madgaon','MAO','pop-tt')"><div class="pop-item-icon">🚉</div><div class="pop-item-body"><div class="pop-item-name">Madgaon (Goa)</div><span>MAO</span></div></div>
+              <div class="pop-item" data-search="kolkata howrah hwh" onclick="pickT('t','Howrah Jn','HWH','pop-tt')"><div class="pop-item-icon">🚉</div><div class="pop-item-body"><div class="pop-item-name">Howrah Junction</div><span>HWH</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-td')">
+          <div class="sw-field-label">Travel Date</div>
+          <div class="sw-field-val" id="vtd">06 Apr '26</div>
+          <div class="sw-field-sub" id="std">Monday</div>
+          <div class="sw-popup" id="pop-td" style="min-width:300px"><div id="cal-td"></div></div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-tq')">
+          <div class="sw-field-label">Quota</div>
+          <div class="sw-field-val" id="vtq">General</div>
+          <div class="sw-field-sub" id="stq">All Classes</div>
+          <div class="sw-popup right" id="pop-tq">
+            <div class="pop-title">Quota</div>
+            <div class="pop-list">
+              <div class="pop-item" onclick="pickQ('General','All berths','pop-tq')"><div class="pop-item-icon">🎫</div><div class="pop-item-body"><div class="pop-item-name">General</div><span>All berths</span></div></div>
+              <div class="pop-item" onclick="pickQ('Tatkal','Premium on-demand','pop-tq')"><div class="pop-item-icon">⚡</div><div class="pop-item-body"><div class="pop-item-name">Tatkal</div><span>Premium on-demand</span></div></div>
+              <div class="pop-item" onclick="pickQ('Senior Citizen','60+ years','pop-tq')"><div class="pop-item-icon">👴</div><div class="pop-item-body"><div class="pop-item-name">Senior Citizen</div><span>60+ years</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sw-search-row"><button class="sw-search-btn" onclick="doSearch('trains')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search Trains</button></div>
+    </div>
+
+    <!-- ══ BUSES ══ -->
+    <div class="sw-body sw-panel" id="panel-buses">
+      <div class="sw-fields">
+        <div class="sw-field" onclick="openPop(event,'pop-bf')">
+          <div class="sw-field-label">From</div>
+          <div class="sw-field-val" id="vbf">Delhi</div>
+          <div class="sw-field-sub" id="sbf">ISBT Kashmiri Gate</div>
+          <div class="sw-popup" id="pop-bf">
+            <input class="pop-search" placeholder="Search city…" oninput="filterPop(this,'pop-bf')" onclick="event.stopPropagation()">
+            <div class="pop-title">Popular Origins</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="delhi isbt" onclick="pickB('f','Delhi','ISBT Kashmiri Gate','pop-bf')"><div class="pop-item-icon">🚌</div><div class="pop-item-body"><div class="pop-item-name">Delhi</div><span>ISBT Kashmiri Gate</span></div></div>
+              <div class="pop-item" data-search="mumbai borivali" onclick="pickB('f','Mumbai','Borivali West','pop-bf')"><div class="pop-item-icon">🚌</div><div class="pop-item-body"><div class="pop-item-name">Mumbai</div><span>Borivali West</span></div></div>
+              <div class="pop-item" data-search="bangalore bengaluru majestic" onclick="pickB('f','Bangalore','Majestic','pop-bf')"><div class="pop-item-icon">🚌</div><div class="pop-item-body"><div class="pop-item-name">Bangalore</div><span>Majestic</span></div></div>
+              <div class="pop-item" data-search="hyderabad imlibun" onclick="pickB('f','Hyderabad','Imlibun Bus Stand','pop-bf')"><div class="pop-item-icon">🚌</div><div class="pop-item-body"><div class="pop-item-name">Hyderabad</div><span>Imlibun Bus Stand</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <button class="sw-swap" onclick="swapB()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        <div class="sw-field" onclick="openPop(event,'pop-bt')">
+          <div class="sw-field-label">To</div>
+          <div class="sw-field-val ph" id="vbt">Where to?</div>
+          <div class="sw-field-sub" id="sbt">City</div>
+          <div class="sw-popup" id="pop-bt">
+            <input class="pop-search" placeholder="Search city…" oninput="filterPop(this,'pop-bt')" onclick="event.stopPropagation()">
+            <div class="pop-title">Popular Destinations</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="jaipur sindhi rajasthan" onclick="pickB('t','Jaipur','Sindhi Camp','pop-bt')"><div class="pop-item-icon">🏰</div><div class="pop-item-body"><div class="pop-item-name">Jaipur</div><span>Sindhi Camp</span></div></div>
+              <div class="pop-item" data-search="manali himachal" onclick="pickB('t','Manali','Private Bus Stand','pop-bt')"><div class="pop-item-icon">⛰️</div><div class="pop-item-body"><div class="pop-item-name">Manali</div><span>Private Bus Stand</span></div></div>
+              <div class="pop-item" data-search="goa panjim" onclick="pickB('t','Goa','Panjim','pop-bt')"><div class="pop-item-icon">🏖️</div><div class="pop-item-body"><div class="pop-item-name">Goa</div><span>Panjim</span></div></div>
+              <div class="pop-item" data-search="shimla himachal" onclick="pickB('t','Shimla','HRTC Bus Stand','pop-bt')"><div class="pop-item-icon">🌲</div><div class="pop-item-body"><div class="pop-item-name">Shimla</div><span>HRTC Bus Stand</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-bd')">
+          <div class="sw-field-label">Travel Date</div>
+          <div class="sw-field-val" id="vbd">06 Apr '26</div>
+          <div class="sw-field-sub" id="sbd">Monday</div>
+          <div class="sw-popup" id="pop-bd" style="min-width:300px"><div id="cal-bd"></div></div>
+        </div>
+      </div>
+      <div class="sw-search-row"><button class="sw-search-btn" onclick="doSearch('buses')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search Buses</button></div>
+    </div>
+
+    <!-- ══ HOLIDAYS ══ -->
+    <div class="sw-body sw-panel" id="panel-holidays">
+      <div class="sw-fields">
+        <div class="sw-field" style="flex:2" onclick="openPop(event,'pop-hol')">
+          <div class="sw-field-label">Going To</div>
+          <div class="sw-field-val ph" id="vhol">Search destination</div>
+          <div class="sw-field-sub">City, country, or region</div>
+          <div class="sw-popup" id="pop-hol" style="min-width:320px">
+            <input class="pop-search" placeholder="Search holiday destination…" oninput="filterPop(this,'pop-hol')" onclick="event.stopPropagation()">
+            <div class="pop-title">Trending Holidays</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="bali indonesia" onclick="pickHol('Bali, Indonesia','4N/5D packages','pop-hol')"><div class="pop-item-icon">🌺</div><div class="pop-item-body"><div class="pop-item-name">Bali, Indonesia</div><span>4N/5D packages from ₹28,000</span></div></div>
+              <div class="pop-item" data-search="maldives" onclick="pickHol('Maldives','3N/4D packages','pop-hol')"><div class="pop-item-icon">🏝️</div><div class="pop-item-body"><div class="pop-item-name">Maldives</div><span>3N/4D from ₹35,000</span></div></div>
+              <div class="pop-item" data-search="europe paris rome barcelona" onclick="pickHol('Europe Tour','10N/11D packages','pop-hol')"><div class="pop-item-icon">🌍</div><div class="pop-item-body"><div class="pop-item-name">Europe Tour</div><span>10N/11D from ₹95,000</span></div></div>
+              <div class="pop-item" data-search="rajasthan india jaipur" onclick="pickHol('Rajasthan','5N/6D packages','pop-hol')"><div class="pop-item-icon">🏰</div><div class="pop-item-body"><div class="pop-item-name">Rajasthan</div><span>5N/6D from ₹18,000</span></div></div>
+              <div class="pop-item" data-search="dubai uae" onclick="pickHol('Dubai','4N/5D packages','pop-hol')"><div class="pop-item-icon">🌟</div><div class="pop-item-body"><div class="pop-item-name">Dubai</div><span>4N/5D from ₹42,000</span></div></div>
+              <div class="pop-item" data-search="thailand bangkok phuket" onclick="pickHol('Thailand','5N/6D packages','pop-hol')"><div class="pop-item-icon">🐘</div><div class="pop-item-body"><div class="pop-item-name">Thailand</div><span>5N/6D from ₹25,000</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-holdate')">
+          <div class="sw-field-label">Travel Date</div>
+          <div class="sw-field-val" id="vholdate">Apr '26</div>
+          <div class="sw-field-sub">Flexible dates</div>
+          <div class="sw-popup" id="pop-holdate" style="min-width:300px"><div id="cal-holdate"></div></div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-holpax')">
+          <div class="sw-field-label">Travellers</div>
+          <div class="sw-field-val" id="vholpax">2 Adults</div>
+          <div class="sw-field-sub">1 Room</div>
+          <div class="sw-popup right" id="pop-holpax" style="min-width:250px">
+            <div class="pop-title">Travellers</div>
+            <div class="cnt-row"><div><div class="cnt-label">Adults</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjHol('a',-1)">−</button><span class="cnt-val" id="hola">2</span><button class="cnt-btn" onclick="adjHol('a',1)">+</button></div></div>
+            <div class="cnt-row"><div><div class="cnt-label">Children</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjHol('c',-1)">−</button><span class="cnt-val" id="holc">0</span><button class="cnt-btn" onclick="adjHol('c',1)">+</button></div></div>
+            <button class="done-btn" onclick="closePop('pop-holpax')">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="sw-search-row"><button class="sw-search-btn" style="background:#1A9E5F" onclick="doSearch('holidays')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search Holiday Packages</button></div>
+    </div>
+
+    <!-- ══ PRIVATE JET ══ -->
+    <div class="sw-body sw-panel" id="panel-jet">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,#0D1B4B,#1A2E6B);border-radius:10px;margin-bottom:16px">
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--display);font-size:.95rem;font-weight:700;color:#fff">Private Jet Charter</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.55);margin-top:2px">Exclusive, on-demand aviation · Door-to-door luxury</div>
+        </div>
+      </div>
+      <div class="sw-fields">
+        <div class="sw-field" onclick="openPop(event,'pop-jf')">
+          <div class="sw-field-label">From</div>
+          <div class="sw-field-val" id="vjf">Delhi, DEL</div>
+          <div class="sw-field-sub" id="sjf">Indira Gandhi Intl</div>
+          <div class="sw-popup" id="pop-jf">
+            <input class="pop-search" placeholder="Search airport…" oninput="filterPop(this,'pop-jf')" onclick="event.stopPropagation()">
+            <div class="pop-title">Origin</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="delhi del india" onclick="pick('jf','Delhi, DEL','Indira Gandhi Intl','pop-jf')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Delhi, DEL</div><span>Indira Gandhi International</span></div></div>
+              <div class="pop-item" data-search="mumbai bom" onclick="pick('jf','Mumbai, BOM','Chhatrapati Shivaji Intl','pop-jf')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Mumbai, BOM</div><span>Chhatrapati Shivaji International</span></div></div>
+              <div class="pop-item" data-search="bangalore blr" onclick="pick('jf','Bangalore, BLR','Kempegowda International','pop-jf')"><div class="pop-item-icon">✈️</div><div class="pop-item-body"><div class="pop-item-name">Bangalore, BLR</div><span>Kempegowda International</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <button class="sw-swap" onclick="swapJ()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+        <div class="sw-field" onclick="openPop(event,'pop-jt')">
+          <div class="sw-field-label">To</div>
+          <div class="sw-field-val ph" id="vjt">Destination</div>
+          <div class="sw-field-sub" id="sjt">Airport</div>
+          <div class="sw-popup" id="pop-jt">
+            <input class="pop-search" placeholder="Search airport…" oninput="filterPop(this,'pop-jt')" onclick="event.stopPropagation()">
+            <div class="pop-title">Destination</div>
+            <div class="pop-list">
+              <div class="pop-item" data-search="paris cdg france" onclick="pick('jt','Paris, CDG','Charles de Gaulle','pop-jt')"><div class="pop-item-icon">🗼</div><div class="pop-item-body"><div class="pop-item-name">Paris, CDG</div><span>Charles de Gaulle</span></div></div>
+              <div class="pop-item" data-search="london lhr heathrow" onclick="pick('jt','London, LHR','Heathrow Airport','pop-jt')"><div class="pop-item-icon">🎡</div><div class="pop-item-body"><div class="pop-item-name">London, LHR</div><span>Heathrow Airport</span></div></div>
+              <div class="pop-item" data-search="dubai dxb" onclick="pick('jt','Dubai, DXB','Dubai International','pop-jt')"><div class="pop-item-icon">🌟</div><div class="pop-item-body"><div class="pop-item-name">Dubai, DXB</div><span>Dubai International</span></div></div>
+              <div class="pop-item" data-search="maldives mle" onclick="pick('jt','Maldives, MLE','Velana International','pop-jt')"><div class="pop-item-icon">🏝️</div><div class="pop-item-body"><div class="pop-item-name">Maldives, MLE</div><span>Velana International</span></div></div>
+            </div>
+            <div class="pop-empty">No results found</div>
+          </div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-jdate')">
+          <div class="sw-field-label">Date</div>
+          <div class="sw-field-val ph" id="vjdate">Select date</div>
+          <div class="sw-field-sub" id="sjd">—</div>
+          <div class="sw-popup" id="pop-jdate" style="min-width:300px"><div id="cal-jdate"></div></div>
+        </div>
+        <div class="sw-field" onclick="openPop(event,'pop-jpax')">
+          <div class="sw-field-label">Passengers</div>
+          <div class="sw-field-val" id="vjpax">4 Pax</div>
+          <div class="sw-field-sub" id="sjacc">Light Jet</div>
+          <div class="sw-popup right" id="pop-jpax" style="min-width:270px">
+            <div class="pop-title">Passengers</div>
+            <div class="cnt-row"><div><div class="cnt-label">Passengers</div></div><div class="cnt-ctrl"><button class="cnt-btn" onclick="adjJ(-1)">−</button><span class="cnt-val" id="jpax">4</span><button class="cnt-btn" onclick="adjJ(1)">+</button></div></div>
+            <div style="margin-top:12px">
+              <div class="pop-title" style="margin-bottom:6px">Aircraft Type</div>
+              <div class="cls-grid">
+                <button class="cls-btn sel" onclick="selAC(this,'Light Jet')">Light Jet</button>
+                <button class="cls-btn" onclick="selAC(this,'Midsize Jet')">Midsize Jet</button>
+                <button class="cls-btn" onclick="selAC(this,'Heavy Jet')">Heavy Jet</button>
+                <button class="cls-btn" onclick="selAC(this,'Ultra Long')">Ultra Long</button>
+              </div>
+            </div>
+            <button class="done-btn" onclick="closePop('pop-jpax')">Done</button>
+          </div>
+        </div>
+      </div>
+      <div class="sw-search-row"><button class="sw-search-btn gold" onclick="doSearch('jet')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>Request Charter Quote</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar" style="margin-top:40px">
+  <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safe & Secure Payments</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>24/7 Customer Support</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>1.2 Crore+ Happy Travellers</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Best Price Guarantee</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>500+ Airlines & Hotels</div>
+</div>
+
+<!-- ══ OFFERS ══ -->
+<div class="offers-strip">
+  <div class="offers-inner">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+      <div>
+        <div style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Exclusive</div>
+        <div style="font-family:var(--display);font-size:1.8rem;font-weight:800;color:#fff;letter-spacing:-.02em">Best Deals & Offers</div>
+      </div>
+      <a href="#" style="font-size:.82rem;font-weight:700;color:rgba(255,255,255,.6)">View All →</a>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card"><div class="offer-badge">Flash Sale</div><div class="offer-title">Dubai Getaway</div><div class="offer-desc">5N/6D with flights, hotel & transfers included</div><div class="offer-price">₹42,999 <span>/ person</span></div><div class="offer-old">₹68,000</div></div>
+      <div class="offer-card"><div class="offer-badge" style="background:#E03535;color:#fff">Hot Deal</div><div class="offer-title">Maldives Escape</div><div class="offer-desc">3N/4D water villa with all meals included</div><div class="offer-price">₹89,999 <span>/ couple</span></div><div class="offer-old">₹1,40,000</div></div>
+      <div class="offer-card"><div class="offer-badge" style="background:#1A9E5F;color:#fff">New</div><div class="offer-title">Europe Explorer</div><div class="offer-desc">10N/11D covering Paris, Rome, Barcelona</div><div class="offer-price">₹1,19,999 <span>/ person</span></div><div class="offer-old">₹1,80,000</div></div>
+      <div class="offer-card"><div class="offer-badge" style="background:rgba(255,255,255,.15);color:#fff">Premium</div><div class="offer-title">Private Jet Charter</div><div class="offer-desc">Delhi → Dubai non-stop, 6-seat light jet</div><div class="offer-price">₹8,50,000 <span>/ charter</span></div><div class="offer-old">₹11,00,000</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DESTINATIONS ══ -->
+<div style="background:#fff;border-bottom:1px solid var(--border)">
+  <div class="section">
+    <div class="section-head">
+      <div><div class="section-label">Explore</div><div class="section-title">Top Destinations</div></div>
+      <a href="#" class="section-link">View All Destinations →</a>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&fit=crop&q=80" alt="Maldives"><div class="dest-grad"></div><div class="dest-info"><div class="dest-city">Maldives</div><div class="dest-from">From <strong>₹35,000</strong></div></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&fit=crop&q=80" alt="Dubai"><div class="dest-grad"></div><div class="dest-info"><div class="dest-city">Dubai</div><div class="dest-from">From <strong>₹28,000</strong></div></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=400&fit=crop&q=80" alt="Paris"><div class="dest-grad"></div><div class="dest-info"><div class="dest-city">Paris</div><div class="dest-from">From <strong>₹65,000</strong></div></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1533050487297-09b450131914?w=400&fit=crop&q=80" alt="Bali"><div class="dest-grad"></div><div class="dest-info"><div class="dest-city">Bali</div><div class="dest-from">From <strong>₹22,000</strong></div></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&fit=crop&q=80" alt="Tokyo"><div class="dest-grad"></div><div class="dest-info"><div class="dest-city">Tokyo</div><div class="dest-from">From <strong>₹58,000</strong></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PACKAGES ══ -->
+<div style="background:var(--off);border-bottom:1px solid var(--border)">
+  <div class="section">
+    <div class="section-head">
+      <div><div class="section-label">Curated</div><div class="section-title">Premium Packages</div></div>
+      <a href="#" class="section-link">All Packages →</a>
+    </div>
+    <div class="pkg-grid" id="pkg-grid"></div>
+  </div>
+</div>
+
+<!-- ══ VISUAL JOURNAL ══ -->
+<div style="background:#fff;border-bottom:1px solid var(--border)">
+  <div class="section">
+    <div class="section-head">
+      <div><div class="section-label">Gallery</div><div class="section-title">Visual Journal</div></div>
+    </div>
+    <div class="bento-grid" id="bento-grid"></div>
+  </div>
+</div>
+
+<!-- ══ WHY US ══ -->
+<div class="why-section">
+  <div class="section">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="section-label" style="display:block;margin:0 auto 6px">Why PlatinumJET</div>
+      <div class="section-title">Travel Smarter, Travel Better</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="why-title">100% Secure Booking</div><div class="why-desc">SSL encrypted payments with fraud protection on every transaction</div></div>
+      <div class="why-card"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="why-title">Best Price Guarantee</div><div class="why-desc">Find it cheaper elsewhere? We'll match the price, no questions asked</div></div>
+      <div class="why-card"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A9E5F" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="why-title">24/7 Support</div><div class="why-desc">Round the clock assistance via chat, call or email — wherever you are</div></div>
+      <div class="why-card"><div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E03535" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="why-title">Handpicked Hotels</div><div class="why-desc">Every property personally verified for quality, comfort and value</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Platinum<span>JET</span></span>
+      <p>India's premium travel platform for flights, hotels, trains and exclusive private jet charters.</p>
+    </div>
+    <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Blog</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Contact Us</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="#">Flights</a><a href="#">Hotels</a><a href="#">Trains</a><a href="#">Private Jet</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 PlatinumJET. All rights reserved.</div>
+    <div style="display:flex;gap:6px">
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div>
+      <div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══ TAB SWITCHING ═══ */
+function swTab(id,btn){
+  document.querySelectorAll('.sw-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sw-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+  closeAllPops();
+}
+function tripTab(btn,svc,type){
+  btn.closest('.sw-panel').querySelectorAll('.sw-ttab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  if(svc==='flights'){
+    document.getElementById('field-fret').style.display=type==='rt'?'block':'none';
+  }
+}
+
+/* ═══ POPUP SYSTEM ═══ */
+function openPop(e,id){
+  e.stopPropagation();
+  const el=document.getElementById(id);
+  const isOpen=el.classList.contains('open');
+  closeAllPops();
+  if(!isOpen){
+    el.classList.add('open');
+    // Focus the search input if present
+    const inp=el.querySelector('.pop-search');
+    if(inp){setTimeout(()=>inp.focus(),50);}
+  }
+}
+function closePop(id){document.getElementById(id).classList.remove('open');}
+function closeAllPops(){document.querySelectorAll('.sw-popup').forEach(p=>p.classList.remove('open'));}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.sw-field')&&!e.target.closest('.sw-popup'))closeAllPops();
+});
+
+/* ═══ FILTER POPUP ITEMS ═══ */
+function filterPop(input,popId){
+  const q=input.value.toLowerCase().trim();
+  const pop=document.getElementById(popId);
+  const items=pop.querySelectorAll('.pop-item');
+  const empty=pop.querySelector('.pop-empty');
+  const title=pop.querySelector('.pop-title');
+  let any=false;
+  items.forEach(item=>{
+    const txt=(item.dataset.search||'')+' '+(item.textContent||'');
+    const match=!q||txt.toLowerCase().includes(q);
+    item.classList.toggle('hidden',!match);
+    if(match)any=true;
+  });
+  if(empty)empty.style.display=any?'none':'block';
+  if(title)title.style.display=q&&any?'none':'block';
+  event.stopPropagation();
+}
+
+/* ═══ CALENDAR ═══ */
+const CS={};
+const ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['S','M','T','W','T','F','S'];
+const NOW=new Date();
+
+function initCal(id){CS[id]={y:NOW.getFullYear(),m:NOW.getMonth(),sel:null};renderCal(id);}
+function renderCal(id){
+  const el=document.getElementById(id);if(!el)return;
+  const s=CS[id];
+  const fd=new Date(s.y,s.m,1).getDay();
+  const dim=new Date(s.y,s.m+1,0).getDate();
+  const tod=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());
+  let h=`<div class="cal-nav">
+    <button class="cal-nav-btn" onclick="calNav('${id}',-1);event.stopPropagation()">‹</button>
+    <span class="cal-title">${ML[s.m]} ${s.y}</span>
+    <button class="cal-nav-btn" onclick="calNav('${id}',1);event.stopPropagation()">›</button>
+  </div><div class="cal-grid">`;
+  h+=WD.map(d=>`<div class="cal-wday">${d}</div>`).join('');
+  for(let i=0;i<fd;i++)h+=`<div class="cal-day emp"></div>`;
+  for(let d=1;d<=dim;d++){
+    const dt=new Date(s.y,s.m,d);
+    const past=dt<tod;
+    const today=d===NOW.getDate()&&s.m===NOW.getMonth()&&s.y===NOW.getFullYear();
+    const sel=s.sel&&d===s.sel.getDate()&&s.m===s.sel.getMonth()&&s.y===s.sel.getFullYear();
+    let cls='cal-day';
+    if(today)cls+=' today';
+    if(sel)cls+=' sel';
+    if(past)cls+=' dis';
+    h+=`<div class="${cls}"${!past?` onclick="calPick('${id}',${d});event.stopPropagation()"`:''} >${d}</div>`;
+  }
+  h+='</div>';
+  el.innerHTML=h;
+}
+function calNav(id,d){
+  const s=CS[id];s.m+=d;
+  if(s.m>11){s.m=0;s.y++;}
+  if(s.m<0){s.m=11;s.y--;}
+  if(s.y<NOW.getFullYear()||(s.y===NOW.getFullYear()&&s.m<NOW.getMonth())){s.m=NOW.getMonth();s.y=NOW.getFullYear();}
+  renderCal(id);
+}
+function calPick(id,day){
+  const s=CS[id];s.sel=new Date(s.y,s.m,day);renderCal(id);
+  const lbl=`${day} ${MS[s.m]} '${String(s.y).slice(2)}`;
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][s.sel.getDay()];
+  const maps={
+    'cal-fd':()=>{sf('vfd',`${day} ${MS[s.m]}`);sf('sfd',dn);},
+    'cal-fr':()=>{sf('vfr',`${day} ${MS[s.m]}`,1);sf('sfr',dn);},
+    'cal-hci':()=>{sf('vhci',lbl);sf('shci',dn);},
+    'cal-hco':()=>{sf('vhco',lbl);sf('shco',dn);},
+    'cal-td':()=>{sf('vtd',lbl);sf('std',dn);},
+    'cal-bd':()=>{sf('vbd',lbl);sf('sbd',dn);},
+    'cal-jdate':()=>{sf('vjdate',lbl);sf('sjd',dn);document.getElementById('vjdate').classList.remove('ph');},
+    'cal-holdate':()=>{sf('vholdate',lbl);}
+  };
+  if(maps[id])maps[id]();
+  setTimeout(()=>{
+    const c=document.getElementById(id);
+    if(c){const p=c.closest('.sw-popup');if(p)p.classList.remove('open');}
+  },180);
+}
+function sf(id,val,ph){
+  const el=document.getElementById(id);if(!el)return;
+  el.textContent=val;
+  if(ph)el.classList.add('ph');else el.classList.remove('ph');
+}
+
+['cal-fd','cal-fr','cal-hci','cal-hco','cal-td','cal-bd','cal-jdate','cal-holdate'].forEach(initCal);
+
+/* ═══ FIELD HELPERS ═══ */
+function pick(fid,val,sub,pid){
+  const v=document.getElementById('v'+fid),s=document.getElementById('s'+fid);
+  if(v){v.textContent=val;v.classList.remove('ph');}
+  if(s)s.textContent=sub;
+  closePop(pid);
+}
+function pickH(city,ctry,pid){
+  document.getElementById('vhcity').textContent=city;
+  document.getElementById('shcity').textContent=ctry;
+  closePop(pid);
+}
+function pickT(d,name,code,pid){
+  if(d==='f'){sf('vtf',name);sf('stf',code);}
+  else{sf('vtt',name,1);sf('stt',code);document.getElementById('vtt').classList.remove('ph');}
+  closePop(pid);
+}
+function pickB(d,city,sub,pid){
+  if(d==='f'){sf('vbf',city);sf('sbf',sub);}
+  else{sf('vbt',city,1);sf('sbt',sub);document.getElementById('vbt').classList.remove('ph');}
+  closePop(pid);
+}
+function pickQ(n,s,pid){sf('vtq',n);sf('stq',s);closePop(pid);}
+function pickHol(dest,sub,pid){
+  const el=document.getElementById('vhol');
+  el.textContent=dest;el.classList.remove('ph');
+  closePop(pid);
+}
+
+/* ═══ SWAP BUTTONS ═══ */
+function swapF(){
+  const vf=document.getElementById('vff'),vt=document.getElementById('vft');
+  const sf2=document.getElementById('sff'),st=document.getElementById('sft');
+  const t=vf.textContent;vf.textContent=vt.textContent;vt.textContent=t;
+  const ts=sf2.textContent;sf2.textContent=st.textContent;st.textContent=ts;
+  vf.classList.remove('ph');vt.classList.remove('ph');
+}
+function swapT(){
+  const vf=document.getElementById('vtf'),vt=document.getElementById('vtt');
+  const t=vf.textContent;vf.textContent=vt.textContent;vt.textContent=t;
+  vf.classList.remove('ph');vt.classList.remove('ph');
+}
+function swapB(){
+  const vf=document.getElementById('vbf'),vt=document.getElementById('vbt');
+  const t=vf.textContent;vf.textContent=vt.textContent;vt.textContent=t;
+  vf.classList.remove('ph');vt.classList.remove('ph');
+}
+function swapJ(){
+  const vf=document.getElementById('vjf'),vt=document.getElementById('vjt');
+  const t=vf.textContent;vf.textContent=vt.textContent;vt.textContent=t;
+  vf.classList.remove('ph');vt.classList.remove('ph');
+}
+
+/* ═══ COUNTERS ═══ */
+const PAX={a:1,c:0,i:0};
+function adjP(k,d){
+  PAX[k]=Math.max(k==='a'?1:0,PAX[k]+d);
+  document.getElementById('pax-'+k).textContent=PAX[k];
+  const total=PAX.a+PAX.c+PAX.i;
+  document.getElementById('vfpax').textContent=total+' Traveller'+(total>1?'s':'');
+}
+function selCls(btn,c){
+  btn.closest('.cls-grid').querySelectorAll('.cls-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('sfclass').textContent=c;
+}
+const HG={r:1,a:2,c:0};
+function adjH(k,d){
+  HG[k]=Math.max(k==='c'?0:1,HG[k]+d);
+  document.getElementById('h'+k).textContent=HG[k];
+  document.getElementById('vhguest').textContent=`${HG.r} Rm · ${HG.a} Adult${HG.a>1?'s':''}`;
+}
+const HOLPAX={a:2,c:0};
+function adjHol(k,d){
+  HOLPAX[k]=Math.max(k==='a'?1:0,HOLPAX[k]+d);
+  document.getElementById('hol'+k).textContent=HOLPAX[k];
+  document.getElementById('vholpax').textContent=`${HOLPAX.a+HOLPAX.c} Adult${HOLPAX.a>1?'s':''}`;
+}
+let JPAX=4;
+function adjJ(d){
+  JPAX=Math.max(1,Math.min(19,JPAX+d));
+  document.getElementById('jpax').textContent=JPAX;
+  document.getElementById('vjpax').textContent=JPAX+' Pax';
+}
+function selAC(btn,n){
+  btn.closest('.cls-grid').querySelectorAll('.cls-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('sjacc').textContent=n;
+}
+
+/* ═══ SEARCH LOADING ═══ */
+function doSearch(svc){
+  if(svc!=='flights'){
+    const btn=event.currentTarget;const orig=btn.innerHTML;
+    btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 1s linear infinite"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Searching…';
+    btn.style.opacity='0.85';setTimeout(()=>{btn.innerHTML=orig;btn.style.opacity='1';},1800);return;
+  }
+  const fromEl=document.getElementById('vff');
+  const toEl=document.getElementById('vft');
+  const dateEl=document.getElementById('vfd');
+  const from=fromEl?fromEl.textContent:'New Delhi, DEL';
+  const to=(toEl&&toEl.textContent!=='Where to?')?toEl.textContent:'Mumbai, BOM';
+  const date=dateEl?dateEl.textContent.replace(/ '\d+$/,''):'12 Apr';
+  const clsEl=document.getElementById('sfclass');
+  const cls=clsEl?clsEl.textContent:'Economy';
+  const paxEl=document.getElementById('vfpax');
+  const pax=paxEl?paxEl.textContent:'1 Traveller';
+  const fromCity=from.split(',')[0].trim();
+  const toCity=to.split(',')[0].trim();
+  document.getElementById('r-chip-from').textContent=from;
+  document.getElementById('r-chip-to').textContent=to;
+  document.getElementById('r-chip-date').textContent=date;
+  document.getElementById('r-chip-pax').textContent=pax+' · '+cls;
+  document.getElementById('res-route-lbl').innerHTML='<strong>'+fromCity+' → '+toCity+'</strong> · '+date;
+  const msgs=['Searching Flights…','Checking Availability…','Comparing Fares…'];
+  let mi=0;
+  const ov=document.getElementById('sch-overlay');
+  document.getElementById('sch-msg').textContent=msgs[0];
+  document.getElementById('sch-sub').textContent='Finding the best deals for '+fromCity+' → '+toCity;
+  ov.classList.add('show');
+  const ti=setInterval(()=>{mi=(mi+1)%msgs.length;document.getElementById('sch-msg').textContent=msgs[mi];},650);
+  setTimeout(()=>{
+    clearInterval(ti);ov.classList.remove('show');
+    document.getElementById('home-page').style.display='none';
+    document.getElementById('results-page').classList.add('show');
+    window.scrollTo(0,0);
+    initResultsPage();
+  },2000);
+}
+
+/* ═══ PACKAGES ═══ */
+const PKG=[
+  {title:'Pyramids of Giza',tag:'7 Nights',price:'₹1,85,000',desc:"Walk in the footsteps of pharaohs across Egypt's eternal desert landscape.",img:'https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=800&fit=crop'},
+  {title:'Great Wall of China',tag:'8 Nights',price:'₹2,10,000',desc:"Trek the world's greatest ancient fortification across mountain ridges.",img:'https://images.unsplash.com/flagged/photo-1552553030-837c9c2b0fac?w=800&fit=crop'},
+  {title:'Machu Picchu',tag:'6 Nights',price:'₹2,45,000',desc:'Discover the mystical Incan citadel high in the Andes mountains of Peru.',img:'https://images.unsplash.com/photo-1585329017236-46abbe0f301f?w=800&fit=crop'},
+  {title:'Eiffel Tower',tag:'5 Nights',price:'₹1,65,000',desc:'Experience the magic of Paris — art, cuisine, and timeless romance.',img:'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=800&fit=crop'},
+  {title:'Burj Khalifa',tag:'4 Nights',price:'₹95,000',desc:"Dubai's glittering skyline from the world's tallest tower at 828 metres.",img:'https://images.unsplash.com/photo-1572364769167-198dcb7b520c?w=800&fit=crop'},
+  {title:'Taj Mahal',tag:'3 Nights',price:'₹45,000',desc:"India's crown jewel — an immense mausoleum of pristine white marble.",img:'https://plus.unsplash.com/premium_photo-1697730352959-a77dac39c883?w=800&fit=crop'},
+];
+const pg=document.getElementById('pkg-grid');
+PKG.forEach((p,i)=>{
+  const d=document.createElement('div');
+  d.className='pkg-card'+(i===0?' active':'');
+  d.innerHTML=`<img class="pkg-img" src="${p.img}" alt="${p.title}"><div class="pkg-grad"></div><div class="pkg-vert">${p.title}</div><div class="pkg-content"><div class="pkg-tag">${p.tag}</div><div class="pkg-name">${p.title}</div><div class="pkg-desc">${p.desc}</div><div class="pkg-meta"><div><div class="pkg-price">${p.price}</div><div class="pkg-nights">per person</div></div><button class="pkg-btn">Book Now</button></div></div>`;
+  const act=()=>{document.querySelectorAll('.pkg-card').forEach(c=>c.classList.remove('active'));d.classList.add('active');};
+  d.addEventListener('mouseenter',act);d.addEventListener('click',act);
+  pg.appendChild(d);
+});
+
+/* ═══ BENTO GRID ═══ */
+const BENTO=[
+  {title:'Mountain Retreat',url:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&fit=crop',type:'img'},
+  {title:'Ocean Waves',url:'https://cdn.pixabay.com/video/2024/07/24/222837_large.mp4',type:'vid'},
+  {title:'Urban Architecture',url:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&fit=crop',type:'img'},
+  {title:'Desert Sands',url:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&fit=crop',type:'img'},
+  {title:'Aurora Borealis',url:'https://cdn.pixabay.com/video/2024/02/25/201889-916687071_large.mp4',type:'vid'},
+  {title:'Arctic Ice',url:'https://images.unsplash.com/photo-1518182170546-076616fd4dd7?w=600&fit=crop',type:'img'},
+];
+const bg=document.getElementById('bento-grid');
+BENTO.forEach((b,i)=>{
+  const el=document.createElement('div');
+  el.className='bento-item';el.style.transitionDelay=`${i*0.08}s`;
+  if(b.type==='vid'){el.innerHTML=`<video src="${b.url}" autoplay loop muted playsinline></video><div class="bento-ov"><div class="bento-label">${b.title}</div></div>`;}
+  else{el.innerHTML=`<img src="${b.url}" alt="${b.title}" loading="lazy"><div class="bento-ov"><div class="bento-label">${b.title}</div></div>`;}
+  bg.appendChild(el);
+});
+const bObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.1});
+document.querySelectorAll('.bento-item').forEach(el=>bObs.observe(el));
+
+/* ═══ HEADER NAV ═══ */
+document.querySelectorAll('.hnav-item').forEach(b=>{
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.hnav-item').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+/* ═══ SPIN ANIMATION ═══ */
+const style=document.createElement('style');
+style.textContent='@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}';
+document.head.appendChild(style);
+</script>
+
+</div><!-- /home-page -->
+
+<!-- RESULTS PAGE -->
+<div id="results-page">
+  <header id="res-hdr">
+    <div class="res-logo" onclick="goHome()">Platinum<span>JET</span></div>
+    <div class="res-bar">
+      <div class="rchip muted">✈ One Way</div>
+      <div class="rchip" id="r-chip-from">New Delhi, DEL</div>
+      <div class="rchip-arr">→</div>
+      <div class="rchip" id="r-chip-to">Mumbai, BOM</div>
+      <div class="rchip" id="r-chip-date">12 Apr</div>
+      <div class="rchip" id="r-chip-pax">1 Traveller · Economy</div>
+      <button class="res-mod" onclick="goHome()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Modify Search
+      </button>
+    </div>
+    <div class="res-help">Help &amp; Support</div>
+  </header>
+
+  <div class="res-wrap">
+    <!-- SIDEBAR -->
+    <aside class="res-sb">
+      <div class="sb-card">
+        <div class="sb-ttl">Stops</div>
+        <div class="sb-row"><input type="checkbox" id="f-ns" onchange="filterFlights()"><label for="f-ns">Non-stop</label><span class="sb-cnt">66</span></div>
+        <div class="sb-row"><input type="checkbox" id="f-1s" onchange="filterFlights()"><label for="f-1s">1 Stop</label><span class="sb-cnt">177</span></div>
+      </div>
+      <div class="sb-card">
+        <div class="sb-ttl">Departure from Delhi</div>
+        <div class="sb-tgrid">
+          <div class="sb-tbtn" onclick="this.classList.toggle('on')"><div>🌙</div><div>12am–8am</div></div>
+          <div class="sb-tbtn" onclick="this.classList.toggle('on')"><div>🌅</div><div>8am–12pm</div></div>
+          <div class="sb-tbtn" onclick="this.classList.toggle('on')"><div>☀️</div><div>12pm–4pm</div></div>
+          <div class="sb-tbtn" onclick="this.classList.toggle('on')"><div>🌆</div><div>4pm–8pm</div></div>
+          <div class="sb-tbtn" style="grid-column:span 2" onclick="this.classList.toggle('on')"><div>🌑</div><div>8pm–12am</div></div>
+        </div>
+      </div>
+      <div class="sb-card">
+        <div class="sb-ttl">Price</div>
+        <input type="range" min="6398" max="40402" value="40402" oninput="document.getElementById('f-pmax').textContent='₹'+Number(this.value).toLocaleString('en-IN')">
+        <div class="sb-pr-labels"><span>₹6,398</span><span id="f-pmax">₹40,402</span></div>
+      </div>
+      <div class="sb-card">
+        <div class="sb-ttl">Airlines</div>
+        <div class="sb-al-row"><input type="checkbox" style="width:13px;height:13px;accent-color:var(--blue)"><div class="sb-al-badge" style="background:#fff2f0;color:#c80000">IX</div><span class="sb-al-nm">Air India Express</span><span class="sb-al-pr">₹6,398</span></div>
+        <div class="sb-al-row"><input type="checkbox" style="width:13px;height:13px;accent-color:var(--blue)"><div class="sb-al-badge" style="background:#EEF4FF;color:var(--blue)">6E</div><span class="sb-al-nm">IndiGo</span><span class="sb-al-pr">₹6,665</span></div>
+        <div class="sb-al-row"><input type="checkbox" style="width:13px;height:13px;accent-color:var(--blue)"><div class="sb-al-badge" style="background:#fff9e6;color:#c60">QP</div><span class="sb-al-nm">Akasa Air</span><span class="sb-al-pr">₹6,841</span></div>
+        <div class="sb-al-row"><input type="checkbox" style="width:13px;height:13px;accent-color:var(--blue)"><div class="sb-al-badge" style="background:#fff9e6;color:#c60">SG</div><span class="sb-al-nm">SpiceJet</span><span class="sb-al-pr">₹8,135</span></div>
+        <div class="sb-al-row"><input type="checkbox" style="width:13px;height:13px;accent-color:var(--blue)"><div class="sb-al-badge" style="background:#fff2f0;color:#c80000">AI</div><span class="sb-al-nm">Air India</span><span class="sb-al-pr">₹7,768</span></div>
+      </div>
+    </aside>
+
+    <!-- RESULTS MAIN -->
+    <div class="res-col">
+      <div class="ds-wrap">
+        <div class="ds-arrow" onclick="shiftDates(-1)">‹</div>
+        <div class="ds-inner" id="ds-cells"></div>
+        <div class="ds-arrow" onclick="shiftDates(1)">›</div>
+      </div>
+      <div class="promos-row">
+        <div class="promo-pill"><div class="promo-pill-icon">%</div><span><strong>DBSDOME12</strong> | 12% off up to ₹1,500 with DBS Credit Card EMI</span></div>
+        <div class="promo-pill"><div class="promo-pill-icon">✦</div><span><strong>FLIGHTDOM</strong> | Special discounts on domestic flights</span></div>
+        <div class="promo-pill"><div class="promo-pill-icon">★</div><span><strong>CBFLIGHTDOM</strong> | Extra Reward Points with PlatinumJET ICICI Card!</span></div>
+      </div>
+      <div class="sort-bar">
+        <div class="stab on" id="st-cheap" onclick="setFlightSort('cheap',this)">
+          <div class="stab-ico">₹</div>
+          <div><div class="stab-lbl">Cheapest</div><div class="stab-sub">₹6,398 · 12h 50m</div></div>
+        </div>
+        <div class="stab" id="st-fast" onclick="setFlightSort('fast',this)">
+          <div class="stab-ico">⚡</div>
+          <div><div class="stab-lbl">Fastest</div><div class="stab-sub">₹6,999 · 2h 00m</div></div>
+        </div>
+        <button class="sort-opt-btn">Sort Options ▾</button>
+      </div>
+      <div class="route-lbl" id="res-route-lbl"><strong>New Delhi → Mumbai</strong> · 12 Apr</div>
+      <div id="fl-list"></div>
+    </div>
+  </div>
+</div><!-- /results-page -->
+
+<!-- REVIEW PAGE -->
+<div id="review-page">
+  <header class="rv-hdr">
+    <div class="rv-logo" onclick="goResults()">Platinum<span>JET</span></div>
+    <div class="rv-steps">
+      <div class="rv-step done"><div class="rv-dot">✓</div><span class="rv-step-txt">Flight Details</span></div>
+      <div class="rv-step-line done"></div>
+      <div class="rv-step active"><div class="rv-dot">2</div><span class="rv-step-txt">Traveller Details</span></div>
+      <div class="rv-step-line"></div>
+      <div class="rv-step"><div class="rv-dot" style="color:var(--muted)">3</div><span class="rv-step-txt" style="color:var(--muted)">Payment</span></div>
+    </div>
+    <div style="font-size:.78rem;color:var(--muted)">Help &amp; Support</div>
+  </header>
+  <div class="rv-body">
+    <div class="rv-main">
+      <div class="back-lnk" onclick="goResults()">← Back to results</div>
+      <div class="rv-card">
+        <div class="rv-ttl">Review Flight Details</div>
+        <div class="dep-lbl">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+          <span id="rv-dep-lbl">Departing Flight · Sun, 12 Apr 26</span>
+        </div>
+        <div class="rv-route-head">
+          <div class="rv-route-big" id="rv-route">New Delhi → Mumbai</div>
+          <span id="rv-stops-lbl" style="font-size:.75rem;color:var(--muted);font-weight:600"></span>
+          <span class="rv-badge">Partially Refundable</span>
+        </div>
+        <div id="rv-segs"></div>
+      </div>
+      <div class="rv-card">
+        <div class="acc-hdr" onclick="rvAcc(this)"><span style="font-size:.83rem;font-weight:600">Cancellation fee per person</span><span>▾</span></div>
+        <div class="acc-body">Cancellation: ₹3,500/person (0–24 hrs)<br>Cancellation: ₹2,500/person (24–168 hrs)</div>
+      </div>
+      <div class="rv-card">
+        <div class="acc-hdr" onclick="rvAcc(this)"><span style="font-size:.83rem;font-weight:600">Flight change fee per person</span><span>▾</span></div>
+        <div class="acc-body">Date change: ₹2,500 + fare diff (0–24 hrs)<br>Date change: ₹1,500 + fare diff (24+ hrs)</div>
+      </div>
+      <div class="ins-box">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:38px;height:38px;border-radius:9px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A4FBF" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div style="font-size:.95rem;font-weight:700">Travel Insurance</div>
+          <div style="margin-left:auto;font-size:.95rem;font-weight:700">₹149 <span style="font-size:.75rem;color:var(--muted);font-weight:400">per traveller</span></div>
+        </div>
+        <div class="ins-opt-row">
+          <div class="ins-opt" id="ins-yes" onclick="pickIns('yes')"><input type="radio" name="rv-ins"> Yes, Secure my trip <span class="ins-rec-tag">RECOMMENDED</span></div>
+          <div class="ins-opt on" id="ins-no" onclick="pickIns('no')"><input type="radio" name="rv-ins" checked> No, I'm willing to risk it</div>
+        </div>
+        <div class="ins-bens">
+          <div class="ins-ben-chip">🕐 Trip Delay ₹3,000</div>
+          <div class="ins-ben-chip">✈ Trip Cancellation ₹5,000</div>
+          <div class="ins-ben-chip">🧳 Loss of Baggage ₹10,000</div>
+          <div class="ins-ben-chip">⏱ Baggage Delay ₹3,200</div>
+          <div class="ins-ben-chip" style="color:var(--blue);background:#EBF0FF;cursor:pointer">→ More</div>
+        </div>
+        <div style="font-size:.68rem;color:var(--muted)">For Indian residents, age 1–70. <span style="color:var(--blue);cursor:pointer">T&Cs apply</span></div>
+      </div>
+      <div class="zero-box">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:7px">
+          <div class="zero-ico">0</div>
+          <div style="font-size:.95rem;font-weight:700">Zero Cancellation</div>
+        </div>
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:12px;line-height:1.5">Get ₹4,300 benefit on cancellation up to 24 hrs before departure. <span style="color:var(--blue);cursor:pointer">How it works</span></div>
+        <div style="display:flex;align-items:center;gap:9px">
+          <input type="checkbox" style="width:15px;height:15px;accent-color:var(--blue);cursor:pointer" id="zero-chk">
+          <label for="zero-chk" style="font-size:.83rem;font-weight:700;cursor:pointer">Add for <strong>₹760</strong></label>
+          <span style="font-size:.7rem;color:var(--muted);margin-left:auto"><span style="color:var(--blue);cursor:pointer">T&Cs</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="rv-aside">
+      <div class="rv-card">
+        <div class="rv-ttl">Fare Summary <span style="float:right;font-size:.75rem;color:var(--blue);font-weight:600;cursor:pointer">Details</span></div>
+        <div class="fare-row"><span>Base Fare</span><span id="rv-base">₹4,815</span></div>
+        <div class="fare-row"><span>Taxes &amp; Fees</span><span>₹1,583</span></div>
+        <div class="fare-total"><span>Total Amount</span><span id="rv-total">₹6,398</span></div>
+        <div style="font-size:.66rem;color:var(--muted);margin-top:3px">*Convenience fee may apply</div>
+        <div class="rwd-box"><div class="rwd-ico">R</div>Earn <strong style="margin:0 3px">63 Reward Points</strong> on this transaction</div>
+        <button class="rv-continue" onclick="showTraveller()">Continue</button>
+      </div>
+      <div class="coupon-box">
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:5px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M16 2v4M8 2v4M1 10h22"/></svg>
+          Apply Coupon Code
+        </div>
+        <div class="coup-inp-row"><input class="coup-inp" placeholder="Enter Coupon Code"><button class="coup-go">Apply</button></div>
+        <div class="coup-item">
+          <div class="coup-row"><span class="coup-tag">❌ DBSDOME12</span><span class="coup-lnk">Apply</span></div>
+          <div class="coup-desc">12% off up to ₹1,500 with DBS Credit Card EMI.</div>
+          <div style="display:flex;gap:7px;margin-top:3px"><span style="font-size:.68rem;color:var(--blue);cursor:pointer">T&Cs</span><span class="coup-save">Save ₹767.76</span></div>
+        </div>
+        <div class="coup-item">
+          <div class="coup-row"><span class="coup-tag" style="background:#EEF4FF;border-color:#c5d4f7;color:var(--blue)">FLIGHTDOM</span><span class="coup-lnk">Apply</span></div>
+          <div class="coup-desc">Enjoy special discounts on domestic flight bookings.</div>
+          <div style="display:flex;gap:7px;margin-top:3px"><span style="font-size:.68rem;color:var(--blue);cursor:pointer">T&Cs</span><span class="coup-save">Save ₹275.00</span></div>
+        </div>
+        <div class="coup-item">
+          <div class="coup-row"><span class="coup-tag" style="background:#FFF8E0;border-color:#f0d870;color:#8a6000">CBFLIGHTDOM</span><span class="coup-lnk">Apply</span></div>
+          <div class="coup-desc">Extra Reward Points with PlatinumJET ICICI Credit Card!</div>
+          <div style="display:flex;gap:7px;margin-top:3px"><span style="font-size:.68rem;color:var(--blue);cursor:pointer">T&Cs</span><span class="coup-save">Save ₹275.00</span></div>
+        </div>
+        <div class="view-all-lnk">View all</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /review-page -->
+
+<script>
+/* ══ RESULTS & REVIEW JS ══ */
+const FLIGHTS_DATA=[
+  {id:'f1',airline:'Air India Express',code:'IX',flt:'IX 1251 · IX 2547',cls:'Economy',dep:'05:45',arr:'18:35',dur:'12h 50m',stops:1,price:6398,off:'Get ₹275 off with FLIGHTDOM',segs:[
+    {airline:'Air India Express',code:'IX',flt:'IX 1251',cls:'Economy',dep:'05:45',arr:'07:30',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Lal Bahadur Shastri Airport, Varanasi',dur:'1h 45m',dc:'DEL',ac:'VNS'},
+    {layover:'Layover at Varanasi · 8h 45m',plane:true},
+    {airline:'Air India Express',code:'IX',flt:'IX 2547',cls:'Economy',dep:'16:15',arr:'18:35',da:'Lal Bahadur Shastri Airport, Varanasi',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'2h 20m',dc:'VNS',ac:'BOM'}
+  ]},
+  {id:'f2',airline:'IndiGo',code:'6E',flt:'6E 211 · 6E 504',cls:'Economy',dep:'00:15',arr:'05:30',dur:'5h 15m',stops:1,price:6665,off:'Get ₹200 off with FLIGHTDOM',segs:[
+    {airline:'IndiGo',code:'6E',flt:'6E 211',cls:'Economy',dep:'00:15',arr:'02:40',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Sardar Vallabhbhai Patel International Airport, Ahmedabad',dur:'2h 25m',dc:'DEL',ac:'AMD'},
+    {layover:'Layover at Ahmedabad · 45m',plane:false},
+    {airline:'IndiGo',code:'6E',flt:'6E 504',cls:'Economy',dep:'03:25',arr:'05:30',da:'Sardar Vallabhbhai Patel International Airport, Ahmedabad',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'1h 05m',dc:'AMD',ac:'BOM'}
+  ]},
+  {id:'f3',airline:'Akasa Air',code:'QP',flt:'QP 1333',cls:'Economy',dep:'06:50',arr:'09:10',dur:'2h 20m',stops:0,price:6841,off:'Get ₹400 off with FLIGHTDOM',segs:[
+    {airline:'Akasa Air',code:'QP',flt:'QP 1333',cls:'Economy',dep:'06:50',arr:'09:10',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'2h 20m',dc:'DEL',ac:'BOM'}
+  ]},
+  {id:'f4',airline:'IndiGo',code:'6E',flt:'6E 918 · 6E 712',cls:'Economy',dep:'05:10',arr:'12:50',dur:'7h 40m',stops:1,price:6934,off:'Get ₹200 off with FLIGHTDOM',segs:[
+    {airline:'IndiGo',code:'6E',flt:'6E 918',cls:'Economy',dep:'05:10',arr:'07:00',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Jaipur International Airport, Jaipur',dur:'1h 50m',dc:'DEL',ac:'JAI'},
+    {layover:'Layover at Jaipur · 4h 05m',plane:false},
+    {airline:'IndiGo',code:'6E',flt:'6E 712',cls:'Economy',dep:'11:05',arr:'12:50',da:'Jaipur International Airport, Jaipur',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'1h 45m',dc:'JAI',ac:'BOM'}
+  ]},
+  {id:'f5',airline:'IndiGo',code:'6E',flt:'6E 2055',cls:'Economy',dep:'07:05',arr:'09:05',dur:'2h 00m',stops:0,price:6999,off:'Get ₹200 off with FLIGHTDOM',segs:[
+    {airline:'IndiGo',code:'6E',flt:'6E 2055',cls:'Economy',dep:'07:05',arr:'09:05',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'2h 00m',dc:'DEL',ac:'BOM'}
+  ]},
+  {id:'f6',airline:'Air India Express',code:'IX',flt:'IX 811',cls:'Economy',dep:'06:00',arr:'08:05',dur:'2h 05m',stops:0,price:6999,off:'Get ₹275 off with FLIGHTDOM',segs:[
+    {airline:'Air India Express',code:'IX',flt:'IX 811',cls:'Economy',dep:'06:00',arr:'08:05',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'2h 05m',dc:'DEL',ac:'BOM'}
+  ]},
+  {id:'f7',airline:'Air India Express',code:'IX',flt:'IX 813',cls:'Economy',dep:'17:30',arr:'19:40',dur:'2h 10m',stops:0,price:7200,off:'Get ₹275 off with FLIGHTDOM',segs:[
+    {airline:'Air India Express',code:'IX',flt:'IX 813',cls:'Economy',dep:'17:30',arr:'19:40',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'2h 10m',dc:'DEL',ac:'BOM'}
+  ]},
+  {id:'f8',airline:'Air India Express',code:'IX',flt:'IX 815',cls:'Economy',dep:'18:25',arr:'20:50',dur:'2h 25m',stops:0,price:7200,off:'Get ₹275 off with FLIGHTDOM',segs:[
+    {airline:'Air India Express',code:'IX',flt:'IX 815',cls:'Economy',dep:'18:25',arr:'20:50',da:'Indira Gandhi International Airport, Terminal-1, New Delhi',aa:'Chhatrapati Shivaji Maharaj International Airport, Terminal-2, Mumbai',dur:'2h 25m',dc:'DEL',ac:'BOM'}
+  ]}
+];
+
+const FL_LOGOS={
+  'IX':'<svg viewBox="0 0 40 16" style="width:26px"><rect width="40" height="16" fill="#c80000" rx="2"/><text x="20" y="12" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="sans-serif">IX</text></svg>',
+  '6E':'<svg viewBox="0 0 40 16" style="width:26px"><rect width="40" height="16" fill="#1a4fbf" rx="2"/><text x="20" y="12" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="sans-serif">6E</text></svg>',
+  'QP':'<svg viewBox="0 0 40 16" style="width:26px"><rect width="40" height="16" fill="#f0900a" rx="2"/><text x="20" y="12" text-anchor="middle" fill="white" font-size="9" font-weight="700" font-family="sans-serif">QP</text></svg>'
+};
+const FL_BG={'IX':'ix','6E':'s6e','QP':'qp'};
+
+let flSort='cheap';
+let dsOffset=0;
+const DS_PRICES={0:6398,1:6398,2:6398,3:6398,4:6398,5:6398,6:6204,7:6204,8:6204,9:6049,10:6069,11:6398,12:6168,13:6398};
+const DW3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DM3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DATE_BASE=new Date(2026,3,12);
+
+function initResultsPage(){
+  renderDates();
+  filterFlights();
+}
+function renderDates(){
+  const c=document.getElementById('ds-cells');if(!c)return;
+  c.innerHTML='';
+  for(let i=0;i<9;i++){
+    const d=new Date(DATE_BASE);d.setDate(d.getDate()+dsOffset+i);
+    const pr=DS_PRICES[dsOffset+i]||6398;
+    const el=document.createElement('div');
+    el.className='ds-cell'+(i===0&&dsOffset===0?' on':'');
+    el.innerHTML='<div class="ds-dn">'+DW3[d.getDay()]+', '+d.getDate()+' '+DM3[d.getMonth()]+'</div><div class="ds-pr">₹'+pr.toLocaleString('en-IN')+'</div>';
+    el.onclick=function(){document.querySelectorAll('.ds-cell').forEach(x=>x.classList.remove('on'));this.classList.add('on');};
+    c.appendChild(el);
+  }
+}
+function shiftDates(dir){dsOffset=Math.max(0,dsOffset+dir*9);renderDates();}
+function filterFlights(){
+  const ns=document.getElementById('f-ns');
+  const os=document.getElementById('f-1s');
+  if(!ns||!os)return;
+  let list=FLIGHTS_DATA;
+  if(ns.checked||os.checked)list=list.filter(f=>(ns.checked&&f.stops===0)||(os.checked&&f.stops===1));
+  if(flSort==='fast')list=[...list].sort((a,b)=>pDur(a.dur)-pDur(b.dur));
+  else list=[...list].sort((a,b)=>a.price-b.price);
+  renderFlights(list);
+}
+function pDur(s){const m=s.match(/(\d+)h\s*(\d+)m/);return m?+m[1]*60+ +m[2]:9999;}
+function setFlightSort(type,el){
+  flSort=type;
+  document.querySelectorAll('.stab').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  filterFlights();
+}
+function renderFlights(list){
+  const el=document.getElementById('fl-list');if(!el)return;
+  el.innerHTML='';
+  list.forEach((f,i)=>{
+    const c=document.createElement('div');
+    c.className='fl-card';c.style.animationDelay=(i*0.06)+'s';
+    const ns=f.stops===0;
+    c.innerHTML=`
+      <div class="fl-logo ${FL_BG[f.code]||'ix'}">${FL_LOGOS[f.code]||''}</div>
+      <div class="fl-name-col"><div class="fl-name">${f.airline}</div><div class="fl-sub">${f.flt}</div><div class="fl-sub">${f.cls}</div></div>
+      <div class="fl-mid">
+        <div class="fl-t"><div class="fl-time">${f.dep}</div><div class="fl-iata">DEL</div></div>
+        <div class="fl-dur">
+          <div class="fl-bar"><div class="fl-dot"></div><div class="fl-ln">${ns?'':'<div class="fl-stop-pip"></div>'}</div><div class="fl-dot"></div></div>
+          <div class="fl-dur-txt">${f.dur}</div>
+          <div class="fl-stops-txt" style="color:${ns?'var(--green)':'#f0a020'}">${ns?'Non stop':f.stops+' stop'}</div>
+        </div>
+        <div class="fl-t"><div class="fl-time">${f.arr}</div><div class="fl-iata">BOM</div></div>
+      </div>
+      <div class="fl-price-col"><div class="fl-price">₹${f.price.toLocaleString('en-IN')}</div><div class="fl-offer">${f.off}</div></div>
+      <button class="fl-book" onclick="openReview(${JSON.stringify(f).replace(/'/g,'&#39;')})">Book Now</button>`;
+    el.appendChild(c);
+  });
+}
+
+function goHome(){
+  document.getElementById('results-page').classList.remove('show');
+  document.getElementById('review-page').classList.remove('show');
+  document.getElementById('home-page').style.display='block';
+  window.scrollTo(0,0);
+}
+function goResults(){
+  document.getElementById('review-page').classList.remove('show');
+  document.getElementById('results-page').classList.add('show');
+  window.scrollTo(0,0);
+}
+function openReview(f){
+  document.getElementById('results-page').classList.remove('show');
+  document.getElementById('review-page').classList.add('show');
+  window.scrollTo(0,0);
+  document.getElementById('rv-route').textContent='New Delhi → Mumbai';
+  document.getElementById('rv-stops-lbl').textContent=(f.stops>0?f.stops+' Stop':' Non stop')+' · '+f.dur;
+  document.getElementById('rv-base').textContent='₹'+Math.round(f.price*0.752).toLocaleString('en-IN');
+  document.getElementById('rv-total').textContent='₹'+f.price.toLocaleString('en-IN');
+  const sc=document.getElementById('rv-segs');sc.innerHTML='';
+  f.segs.forEach(s=>{
+    if(s.layover){
+      const d=document.createElement('div');d.className='layover-pip';
+      d.innerHTML=s.layover+(s.plane?'<small>Plane Change</small>':'');
+      sc.appendChild(d);
+    }else{
+      const d=document.createElement('div');d.className='rv-seg';
+      d.innerHTML=`<div class="rv-seg-dot"></div>
+        <div class="rv-seg-al">
+          <div class="rv-seg-logo ${FL_BG[s.code]||'ix'}">${FL_LOGOS[s.code]||''}</div>
+          <span class="rv-seg-nm">${s.airline}</span>
+          <span class="rv-seg-sub"> &nbsp;${s.flt} · ${s.cls}</span>
+        </div>
+        <div class="rv-seg-times">
+          <div><div class="rv-t">${s.dc} ${s.dep}</div><div class="rv-ap">${s.da}</div></div>
+          <div class="rv-seg-arrow"><div class="rv-seg-dur">${s.dur}</div><div class="rv-seg-line"></div></div>
+          <div><div class="rv-t">${s.ac} ${s.arr}</div><div class="rv-ap">${s.aa}</div></div>
+        </div>`;
+      sc.appendChild(d);
+    }
+  });
+}
+function pickIns(v){
+  document.querySelectorAll('.ins-opt').forEach(x=>x.classList.remove('on'));
+  document.getElementById('ins-'+v).classList.add('on');
+}
+function rvAcc(el){
+  const b=el.nextElementSibling;
+  b.style.display=b.style.display==='block'?'none':'block';
+  el.querySelector('span:last-child').textContent=b.style.display==='block'?'▴':'▾';
+}
+function showTraveller(){
+  alert('Proceeding to Traveller Details…\n\nThis would open the traveller information form to enter passenger details before payment.');
+}
+</script>
+
+</body>
+</html>
